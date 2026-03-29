@@ -1606,7 +1606,9 @@ const Footer = () => (
     <div className="container-premium relative z-10">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
         <div className="lg:col-span-2">
-          <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-24 mb-6" />
+          <div className="inline-block bg-white rounded-2xl p-4 mb-6 shadow-lg">
+            <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-16" />
+          </div>
           <p className="text-green-200 max-w-md leading-relaxed mb-6">
             Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
             Környezettudatos megoldásokkal építjük a jövőt.
