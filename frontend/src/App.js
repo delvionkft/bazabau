@@ -629,7 +629,7 @@ const ServicesSection = () => {
       description: "Teljes körű lakás- és házfelújítás professzionális kivitelezéssel.",
       eco: "Fenntartható",
       features: ["Lakásfelújítás", "Fürdőszoba", "Konyha átalakítás"],
-      image: "https://images.unsplash.com/photo-1484154218962-a197022b25ba?w=600&q=80",
+      image: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80",
       color: "from-emerald-500 to-teal-600"
     },
     {
@@ -638,7 +638,7 @@ const ServicesSection = () => {
       description: "Tetőcsere, szigetelés, tetőtér-beépítés minden tetőtípushoz.",
       eco: "Hőszigetelt",
       features: ["Tetőcsere", "Szigetelés", "Tetőtér beépítés"],
-      image: "https://images.unsplash.com/photo-1632759145889-de0152e7f35f?w=600&q=80",
+      image: "https://images.unsplash.com/photo-1632759145351-1d592919f522?w=800&q=80",
       color: "from-teal-500 to-green-600"
     },
     {
