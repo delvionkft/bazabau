@@ -32,7 +32,11 @@ import {
   CalendarCheck,
   Handshake,
   HardHat,
-  Target
+  Target,
+  Tree,
+  Recycle,
+  SunHorizon,
+  Drop
 } from "@phosphor-icons/react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
@@ -48,16 +52,15 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-// Images from design guidelines
+// Images
 const IMAGES = {
   logo: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/a1d7zlna_Alpinista%20%20m%C3%A1solata.png",
-  hero: "https://static.prod-images.emergentagent.com/jobs/a42449ed-20f7-4289-b4d2-c409f65b8079/images/1c6f592b9c7d91f5caf66cb5b939a3b6177785d2b8f4e2a70f1ae171b86f82cc.png",
-  problem: "https://static.prod-images.emergentagent.com/jobs/a42449ed-20f7-4289-b4d2-c409f65b8079/images/89b5894d83af0e91d28bb55a9f1270b77be8c1071205a5ea3f366152c8d6a9b4.png",
-  services: "https://static.prod-images.emergentagent.com/jobs/a42449ed-20f7-4289-b4d2-c409f65b8079/images/74a856555da7d1f94b9eb32a596c1053725e3f6243d37f0e26970f7f49bd24da.png",
-  portfolio1: "https://static.prod-images.emergentagent.com/jobs/a42449ed-20f7-4289-b4d2-c409f65b8079/images/dc723c62cdf422cc7b9929e8e4c7678a17daf26957827faeb6f0695f878f6422.png",
-  portfolio2: "https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio3: "https://images.pexels.com/photos/7031405/pexels-photo-7031405.jpeg",
-  workers: "https://images.pexels.com/photos/20667586/pexels-photo-20667586.jpeg"
+  logoLight: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/eid12qjm_WhatsApp%20Image%202026-03-26%20at%2023.02.17.jpeg",
+  hero: "https://images.unsplash.com/photo-1630705683475-c645b897ef22?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio1: "https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio2: "https://images.unsplash.com/photo-1772567733000-5d5acb9ef4f9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio3: "https://images.unsplash.com/photo-1763665814538-8ba04597286c?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio4: "https://images.unsplash.com/photo-1599566224490-bb402a0b29e9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85"
 };
 
 // Animated Counter Component
@@ -82,7 +85,7 @@ const AnimatedCounter = ({ value, suffix = "", prefix = "" }) => {
   }, [display]);
 
   return (
-    <span ref={ref} className="stat-number">
+    <span ref={ref} className="stat-number-green">
       {prefix}{displayValue}{suffix}
     </span>
   );
@@ -109,20 +112,10 @@ const SectionReveal = ({ children, delay = 0 }) => {
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hideHeader, setHideHeader] = useState(false);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 50);
-      
-      if (currentScrollY > lastScrollY.current && currentScrollY > 200) {
-        setHideHeader(true);
-      } else {
-        setHideHeader(false);
-      }
-      lastScrollY.current = currentScrollY;
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -141,15 +134,15 @@ const Header = () => {
     <>
       <motion.header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled ? "glass-dark py-3" : "bg-transparent py-5"
+          isScrolled ? "glass-light shadow-lg py-3" : "bg-transparent py-5"
         }`}
-        initial={{ y: 0 }}
-        animate={{ y: hideHeader ? -100 : 0 }}
-        transition={{ duration: 0.3 }}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
       >
         <div className="container-premium flex items-center justify-between">
           <a href="#hero" className="flex items-center">
-            <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-12 md:h-14 w-auto" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau Kft." className="h-12 md:h-14 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
@@ -158,7 +151,7 @@ const Header = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="nav-link-premium animated-underline"
+                className="nav-link-eco"
               >
                 {link.label}
               </a>
@@ -167,7 +160,7 @@ const Header = () => {
 
           <div className="hidden lg:flex items-center gap-4">
             <a href="#ajanlatkerem">
-              <Button className="btn-amber amber-glow" data-testid="nav-cta-button">
+              <Button className="btn-green" data-testid="nav-cta-button">
                 Ajánlatkérés
                 <ArrowRight weight="bold" className="ml-2" size={18} />
               </Button>
@@ -176,7 +169,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 text-white"
+            className="lg:hidden p-2 text-green-800"
             onClick={() => setMobileMenuOpen(true)}
             data-testid="mobile-menu-button"
           >
@@ -193,10 +186,10 @@ const Header = () => {
       <div className={`mobile-menu-panel ${mobileMenuOpen ? "active" : ""}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-10">
-            <img src={IMAGES.logo} alt="Báza-Bau" className="h-10" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau" className="h-10" />
             <button 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-white p-2"
+              className="text-green-800 p-2"
               data-testid="close-mobile-menu"
             >
               <X size={28} weight="bold" />
@@ -207,14 +200,14 @@ const Header = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-white text-xl font-medium border-b border-white/10 pb-4"
+                className="text-green-800 text-xl font-medium border-b border-green-100 pb-4"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
             <a href="#ajanlatkerem" onClick={() => setMobileMenuOpen(false)}>
-              <Button className="btn-amber w-full mt-4" data-testid="mobile-cta-button">
+              <Button className="btn-green w-full mt-4" data-testid="mobile-cta-button">
                 Ajánlatkérés
               </Button>
             </a>
@@ -225,55 +218,64 @@ const Header = () => {
   );
 };
 
-// Hero Section
+// Hero Section - Eco Friendly
 const HeroSection = () => {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   return (
-    <section id="hero" className="hero-premium relative">
+    <section id="hero" className="hero-eco relative">
       <motion.div 
-        className="hero-bg-image"
+        className="hero-bg-image-eco"
         style={{ 
           backgroundImage: `url('${IMAGES.hero}')`,
           y 
         }}
       />
-      <div className="hero-overlay" />
+      <div className="hero-overlay-eco" />
+      
+      {/* Leaf decorations */}
+      <div className="absolute top-32 right-20 opacity-20 animate-float">
+        <Leaf size={80} weight="duotone" className="text-green-500" />
+      </div>
+      <div className="absolute bottom-40 left-10 opacity-15 animate-float" style={{ animationDelay: '1s' }}>
+        <Tree size={100} weight="duotone" className="text-green-600" />
+      </div>
       
       <div className="container-premium relative z-10 py-32 lg:py-0">
         <motion.div 
           className="max-w-3xl"
-          style={{ opacity }}
         >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="section-label inline-block mb-6">Prémium Generálkivitelezés</span>
+            <div className="eco-badge mb-6">
+              <Leaf size={18} weight="fill" />
+              Környezettudatos Építkezés
+            </div>
           </motion.div>
           
           <motion.h1
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tighter text-white mb-8 leading-[1.1]"
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-green-900 mb-8 leading-[1.1]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Építünk, amiben<br />
-            <span className="text-gradient">élni jó</span>
+            <span className="text-gradient-green">élni jó</span>
           </motion.h1>
 
           <motion.p
-            className="text-lg md:text-xl text-zinc-400 mb-10 max-w-xl leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 mb-10 max-w-xl leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             Prémium minőség, reális árak, garantált határidők. 
-            Saját csapattal dolgozunk, nem alvállalkozói lánccal.
+            Fenntartható megoldásokkal építjük a jövőt.
           </motion.p>
 
           <motion.div
@@ -283,54 +285,73 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
           >
             <a href="#ajanlatkerem">
-              <Button className="btn-amber amber-glow text-base" data-testid="hero-cta-button">
+              <Button className="btn-green text-base" data-testid="hero-cta-button">
                 Ingyenes Ajánlatkérés
                 <ArrowRight weight="bold" className="ml-2" size={20} />
               </Button>
             </a>
             <a href="#referenciak">
-              <Button className="btn-ghost text-base" data-testid="hero-secondary-button">
+              <Button className="btn-green-outline text-base" data-testid="hero-secondary-button">
                 Referenciáink
               </Button>
             </a>
+          </motion.div>
+          
+          {/* Eco Features Pills */}
+          <motion.div
+            className="flex flex-wrap gap-3 mt-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          >
+            {[
+              { icon: <Recycle size={16} />, text: "Fenntartható anyagok" },
+              { icon: <SunHorizon size={16} />, text: "Energiahatékony" },
+              { icon: <Drop size={16} />, text: "Víztakarékos" },
+            ].map((item, idx) => (
+              <span key={idx} className="flex items-center gap-2 text-sm text-green-700 bg-white/80 px-4 py-2 rounded-full border border-green-200">
+                {item.icon}
+                {item.text}
+              </span>
+            ))}
           </motion.div>
         </motion.div>
 
         {/* Floating Smart Card */}
         <motion.div 
-          className="floating-card"
+          className="floating-card-eco"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-amber-500/20 flex items-center justify-center">
-              <CheckCircle size={24} className="text-amber-500" weight="fill" />
+            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+              <CheckCircle size={24} className="text-green-600" weight="fill" />
             </div>
             <div>
-              <div className="text-xs text-zinc-500">Legutóbbi projekt</div>
-              <div className="text-white font-medium">Családi ház - Budaörs</div>
+              <div className="text-xs text-gray-500">Legutóbbi projekt</div>
+              <div className="text-green-800 font-semibold">Családi ház - Budaörs</div>
             </div>
           </div>
           <div className="flex items-center gap-4 text-sm">
-            <div className="flex items-center gap-1 text-green-500">
+            <div className="flex items-center gap-1 text-green-600">
               <CheckCircle size={16} weight="fill" />
               <span>Időre elkészült</span>
             </div>
-            <div className="text-zinc-500">180 m²</div>
+            <div className="text-gray-500">180 m²</div>
           </div>
         </motion.div>
       </div>
 
       {/* Scroll Indicator */}
       <motion.div 
-        className="scroll-indicator hidden lg:block"
+        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden lg:block"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
       >
-        <div className="text-xs text-zinc-500 mb-2 tracking-widest uppercase">Görgessen</div>
-        <div className="scroll-indicator-line" />
+        <div className="text-xs text-green-600 mb-2 tracking-widest uppercase text-center">Görgessen</div>
+        <div className="scroll-indicator-line-green" />
       </motion.div>
     </section>
   );
@@ -339,21 +360,24 @@ const HeroSection = () => {
 // Stats Section
 const StatsSection = () => {
   const stats = [
-    { value: "150", suffix: "+", label: "Elkészült Projekt" },
-    { value: "5", suffix: " év", label: "Garancia" },
-    { value: "100", suffix: "%", label: "Saját Csapat" },
-    { value: "12", suffix: "+", label: "Év Tapasztalat" },
+    { value: "150", suffix: "+", label: "Elkészült Projekt", icon: <House size={24} /> },
+    { value: "5", suffix: " év", label: "Garancia", icon: <Shield size={24} /> },
+    { value: "100", suffix: "%", label: "Saját Csapat", icon: <Users size={24} /> },
+    { value: "12", suffix: "+", label: "Év Tapasztalat", icon: <Trophy size={24} /> },
   ];
 
   return (
-    <section className="section-surface border-y border-white/5">
+    <section className="stats-section-eco">
       <div className="container-premium">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
           {stats.map((stat, index) => (
             <SectionReveal key={index} delay={index * 0.1}>
               <div className="text-center">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
+                  {stat.icon}
+                </div>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                <div className="text-zinc-500 text-sm mt-2 tracking-wide">{stat.label}</div>
+                <div className="text-gray-500 text-sm mt-2 tracking-wide">{stat.label}</div>
               </div>
             </SectionReveal>
           ))}
@@ -380,41 +404,36 @@ const ProblemSolutionSection = () => {
   ];
 
   return (
-    <section id="rolunk" className="section-dark relative overflow-hidden">
-      <div 
-        className="absolute inset-0 opacity-10"
-        style={{ 
-          backgroundImage: `url('${IMAGES.problem}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]/80" />
-      
-      <div className="container-premium relative z-10">
+    <section id="rolunk" className="section-green-light leaf-pattern">
+      <div className="container-premium">
         <SectionReveal>
-          <span className="section-label">Miért más a Báza-Bau?</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white mb-16" style={{ fontFamily: "'Outfit', sans-serif" }}>
-            Az építkezés nem lehet<br />
-            <span className="text-gradient">rémálom</span>
-          </h2>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="eco-badge mx-auto mb-4">
+              <Leaf size={18} weight="fill" />
+              Miért más a Báza-Bau?
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
+              Az építkezés nem lehet<br />
+              <span className="text-gradient-green">rémálom</span>
+            </h2>
+          </div>
         </SectionReveal>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Problems */}
           <SectionReveal delay={0.2}>
-            <div className="bg-red-500/5 border border-red-500/20 p-8 md:p-10">
-              <h3 className="text-xl font-medium text-red-400 mb-8 flex items-center gap-3">
-                <X size={24} weight="bold" />
+            <div className="problem-card h-full">
+              <h3 className="text-xl font-bold text-red-700 mb-8 flex items-center gap-3">
+                <X size={24} weight="bold" className="text-red-500" />
                 Amitől tart
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {problems.map((problem, index) => (
                   <div key={index} className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-red-500/10 flex items-center justify-center text-red-400">
+                    <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-red-500 flex-shrink-0">
                       {problem.icon}
                     </div>
-                    <span className="text-zinc-300">{problem.text}</span>
+                    <span className="text-gray-700 font-medium">{problem.text}</span>
                   </div>
                 ))}
               </div>
@@ -423,18 +442,18 @@ const ProblemSolutionSection = () => {
 
           {/* Solutions */}
           <SectionReveal delay={0.3}>
-            <div className="bg-amber-500/5 border border-amber-500/20 p-8 md:p-10">
-              <h3 className="text-xl font-medium text-amber-400 mb-8 flex items-center gap-3">
-                <CheckCircle size={24} weight="fill" />
+            <div className="solution-card h-full">
+              <h3 className="text-xl font-bold text-green-700 mb-8 flex items-center gap-3">
+                <CheckCircle size={24} weight="fill" className="text-green-600" />
                 Amit kap tőlünk
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {solutions.map((solution, index) => (
                   <div key={index} className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-amber-500/10 flex items-center justify-center text-amber-500">
+                    <div className="w-12 h-12 bg-green-200 rounded-xl flex items-center justify-center text-green-700 flex-shrink-0">
                       {solution.icon}
                     </div>
-                    <span className="text-zinc-300">{solution.text}</span>
+                    <span className="text-gray-700 font-medium">{solution.text}</span>
                   </div>
                 ))}
               </div>
@@ -452,44 +471,53 @@ const ServicesSection = () => {
     {
       icon: <House size={32} weight="duotone" />,
       title: "Kulcsrakész Házépítés",
-      description: "Tervezéstől az átadásig minden egy kézben. Személyre szabott otthonok."
+      description: "Tervezéstől az átadásig minden egy kézben. Személyre szabott otthonok.",
+      eco: "Energiahatékony"
     },
     {
       icon: <Wrench size={32} weight="duotone" />,
       title: "Felújítás & Átalakítás",
-      description: "Teljes körű lakás- és házfelújítás professzionális kivitelezéssel."
+      description: "Teljes körű lakás- és házfelújítás professzionális kivitelezéssel.",
+      eco: "Fenntartható"
     },
     {
       icon: <Wall size={32} weight="duotone" />,
       title: "Tetőfelújítás",
-      description: "Tetőcsere, szigetelés, tetőtér-beépítés minden tetőtípushoz."
+      description: "Tetőcsere, szigetelés, tetőtér-beépítés minden tetőtípushoz.",
+      eco: "Hőszigetelt"
     },
     {
       icon: <Buildings size={32} weight="duotone" />,
       title: "Bővítés & Hozzáépítés",
-      description: "Bővítjük otthonát úgy, mintha mindig is így lett volna."
+      description: "Bővítjük otthonát úgy, mintha mindig is így lett volna.",
+      eco: "Zöld technológia"
     },
     {
       icon: <PaintBrush size={32} weight="duotone" />,
       title: "Belsőépítészet",
-      description: "Gépészet, villanyszerelés, burkolás, festés - minden egy kivitelezővel."
+      description: "Gépészet, villanyszerelés, burkolás, festés - minden egy kivitelezővel.",
+      eco: "Ökotudatos"
     },
     {
       icon: <Leaf size={32} weight="duotone" />,
       title: "Energiahatékony Megoldások",
-      description: "Hőszigetelés, napelem előkészítés, passzívház elemek."
+      description: "Hőszigetelés, napelem előkészítés, passzívház elemek.",
+      eco: "Passzívház"
     }
   ];
 
   return (
-    <section id="szolgaltatasok" className="section-surface">
+    <section id="szolgaltatasok" className="section-white">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Szolgáltatásaink</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <div className="eco-badge mx-auto mb-4">
+              <Recycle size={18} weight="fill" />
+              Szolgáltatásaink
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Minden építési igényre<br />
-              <span className="text-gradient">megoldás</span>
+              <span className="text-gradient-green">zöld megoldás</span>
             </h2>
           </div>
         </SectionReveal>
@@ -498,19 +526,24 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <SectionReveal key={index} delay={index * 0.1}>
               <div 
-                className="service-card-premium group cursor-pointer"
+                className="service-card-eco group cursor-pointer"
                 data-testid={`service-card-${index}`}
               >
-                <div className="service-icon mb-6 group-hover:scale-110 transition-transform duration-500">
-                  {service.icon}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="icon-container-eco group-hover:bg-green-600 group-hover:text-white transition-all duration-300">
+                    {service.icon}
+                  </div>
+                  <span className="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-medium">
+                    {service.eco}
+                  </span>
                 </div>
-                <h3 className="text-xl font-medium text-white mb-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <h3 className="text-xl font-bold text-green-900 mb-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   {service.title}
                 </h3>
-                <p className="text-zinc-500 text-sm leading-relaxed">
+                <p className="text-gray-500 text-sm leading-relaxed flex-grow">
                   {service.description}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-amber-500 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="mt-6 flex items-center gap-2 text-green-600 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   Részletek <CaretRight size={16} weight="bold" />
                 </div>
               </div>
@@ -529,34 +562,37 @@ const USPSection = () => {
     { icon: <Users size={28} weight="duotone" />, title: "Saját Csapat", desc: "Állandó szakemberek, nem random alvállalkozók" },
     { icon: <Clock size={28} weight="duotone" />, title: "Kötbéres Határidő", desc: "Ha késünk, mi fizetünk - szerződésben" },
     { icon: <FileText size={28} weight="duotone" />, title: "Tételes Árajánlat", desc: "Minden sor, minden anyag - átláthatóan" },
-    { icon: <Trophy size={28} weight="duotone" />, title: "Minősített Anyagok", desc: "Csak amit mi is beépítenénk otthonunkba" },
+    { icon: <Leaf size={28} weight="duotone" />, title: "Zöld Megoldások", desc: "Környezettudatos anyagok és technológiák" },
     { icon: <Camera size={28} weight="duotone" />, title: "Heti Fotóriport", desc: "Lássa az előrehaladást valós időben" },
   ];
 
   return (
-    <section className="section-dark">
+    <section className="section-green-light">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Miért válasszon minket?</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <div className="eco-badge mx-auto mb-4">
+              <Trophy size={18} weight="fill" />
+              Miért válasszon minket?
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
               6 ok, amiért<br />
-              <span className="text-gradient">mások vagyunk</span>
+              <span className="text-gradient-green">mások vagyunk</span>
             </h2>
           </div>
         </SectionReveal>
 
-        <div className="usp-grid grid md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {usps.map((usp, index) => (
             <SectionReveal key={index} delay={index * 0.05}>
-              <div className="usp-item group" data-testid={`usp-card-${index}`}>
-                <div className="w-14 h-14 bg-amber-500/10 flex items-center justify-center text-amber-500 mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+              <div className="usp-item-eco group" data-testid={`usp-card-${index}`}>
+                <div className="icon-container-eco-dark mb-6 group-hover:scale-110 transition-transform duration-300">
                   {usp.icon}
                 </div>
-                <h3 className="text-lg font-medium text-white mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <h3 className="text-lg font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   {usp.title}
                 </h3>
-                <p className="text-zinc-500 text-sm">{usp.desc}</p>
+                <p className="text-gray-500 text-sm">{usp.desc}</p>
               </div>
             </SectionReveal>
           ))}
@@ -576,7 +612,7 @@ const ReferencesSection = () => {
       category: "uj-epites",
       title: "Családi Ház",
       location: "Budaörs",
-      image: IMAGES.portfolio2,
+      image: IMAGES.portfolio1,
       size: "180 m²",
       duration: "8 hónap"
     },
@@ -585,7 +621,7 @@ const ReferencesSection = () => {
       category: "felujitas",
       title: "Lakásfelújítás",
       location: "Budapest, XI. ker.",
-      image: IMAGES.portfolio1,
+      image: IMAGES.portfolio2,
       size: "75 m²",
       duration: "3 hónap"
     },
@@ -603,7 +639,7 @@ const ReferencesSection = () => {
       category: "uj-epites",
       title: "Modern Villa",
       location: "Érd",
-      image: IMAGES.workers,
+      image: IMAGES.portfolio4,
       size: "240 m²",
       duration: "10 hónap"
     },
@@ -621,21 +657,24 @@ const ReferencesSection = () => {
     : references.filter(r => r.category === activeFilter);
 
   return (
-    <section id="referenciak" className="section-surface">
+    <section id="referenciak" className="section-white">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="section-label">Referenciák</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <div className="eco-badge mx-auto mb-4">
+              <Camera size={18} weight="fill" />
+              Referenciák
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Amit építettünk,<br />
-              <span className="text-gradient">az áll</span>
+              <span className="text-gradient-green">az áll</span>
             </h2>
           </div>
         </SectionReveal>
 
         {/* Filters */}
         <SectionReveal delay={0.2}>
-          <div className="flex justify-center gap-2 mb-12 border-b border-white/10 pb-4">
+          <div className="flex justify-center gap-2 mb-12">
             {filters.map((filter) => (
               <button
                 key={filter.id}
@@ -661,30 +700,29 @@ const ReferencesSection = () => {
           >
             {filteredReferences.map((ref, index) => (
               <SectionReveal key={ref.id} delay={index * 0.1}>
-                <div className="reference-card-premium" data-testid={`reference-card-${index}`}>
+                <div className="reference-card-eco" data-testid={`reference-card-${index}`}>
                   <div className="image-container">
                     <img src={ref.image} alt={ref.title} />
-                    <div className="overlay" />
                     <div className="category-badge">
                       {filters.find(f => f.id === ref.category)?.label}
                     </div>
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center gap-2 text-zinc-500 text-sm mb-2">
+                    <div className="flex items-center gap-2 text-gray-500 text-sm mb-2">
                       <MapPin size={14} />
                       {ref.location}
                     </div>
-                    <h3 className="text-xl font-medium text-white mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                    <h3 className="text-xl font-bold text-green-900 mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
                       {ref.title}
                     </h3>
                     <div className="flex gap-6 text-sm">
                       <div>
-                        <span className="text-zinc-500">Méret: </span>
-                        <span className="text-white">{ref.size}</span>
+                        <span className="text-gray-500">Méret: </span>
+                        <span className="text-green-800 font-semibold">{ref.size}</span>
                       </div>
                       <div>
-                        <span className="text-zinc-500">Időtartam: </span>
-                        <span className="text-white">{ref.duration}</span>
+                        <span className="text-gray-500">Időtartam: </span>
+                        <span className="text-green-800 font-semibold">{ref.duration}</span>
                       </div>
                     </div>
                   </div>
@@ -701,40 +739,43 @@ const ReferencesSection = () => {
 // Process Section
 const ProcessSection = () => {
   const steps = [
-    { icon: <Phone size={20} />, num: "01", title: "Konzultáció", desc: "Ingyenes felmérés helyszínen" },
-    { icon: <Ruler size={20} />, num: "02", title: "Tervezés", desc: "Részletes műszaki terv" },
-    { icon: <FileText size={20} />, num: "03", title: "Árajánlat", desc: "Tételes, fix ajánlat" },
-    { icon: <HardHat size={20} />, num: "04", title: "Kivitelezés", desc: "Saját csapattal dolgozunk" },
-    { icon: <Target size={20} />, num: "05", title: "Átadás", desc: "5 év garanciával" },
+    { num: "01", title: "Konzultáció", desc: "Ingyenes felmérés helyszínen" },
+    { num: "02", title: "Tervezés", desc: "Részletes műszaki terv" },
+    { num: "03", title: "Árajánlat", desc: "Tételes, fix ajánlat" },
+    { num: "04", title: "Kivitelezés", desc: "Saját csapattal dolgozunk" },
+    { num: "05", title: "Átadás", desc: "5 év garanciával" },
   ];
 
   return (
-    <section id="folyamat" className="section-dark">
+    <section id="folyamat" className="section-green-dark text-white">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Hogyan dolgozunk?</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <span className="inline-flex items-center gap-2 text-green-300 text-sm font-semibold uppercase tracking-wider mb-4">
+              <Target size={18} weight="fill" />
+              Hogyan dolgozunk?
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style={{ fontFamily: "'Outfit', sans-serif" }}>
               5 lépés az<br />
-              <span className="text-gradient">álomotthonig</span>
+              <span className="text-green-400">álomotthonig</span>
             </h2>
           </div>
         </SectionReveal>
 
         <div className="flex flex-col md:flex-row justify-between relative">
           {/* Timeline line for desktop */}
-          <div className="hidden md:block absolute top-5 left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-amber-500 via-amber-500/50 to-white/10" />
+          <div className="hidden md:block absolute top-7 left-[10%] right-[10%] h-[3px] bg-gradient-to-r from-green-400 via-green-500/50 to-green-300/20" />
           
           {steps.map((step, index) => (
             <SectionReveal key={index} delay={index * 0.1}>
-              <div className="timeline-step mb-8 md:mb-0" data-testid={`process-step-${index}`}>
-                <div className="timeline-dot text-white">
+              <div className="text-center mb-8 md:mb-0 relative" data-testid={`process-step-${index}`}>
+                <div className="process-dot">
                   {step.num}
                 </div>
-                <h3 className="text-lg font-medium text-white mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <h3 className="text-lg font-bold mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   {step.title}
                 </h3>
-                <p className="text-zinc-500 text-sm max-w-[150px] mx-auto">{step.desc}</p>
+                <p className="text-green-200 text-sm max-w-[150px] mx-auto">{step.desc}</p>
               </div>
             </SectionReveal>
           ))}
@@ -746,38 +787,39 @@ const ProcessSection = () => {
 
 // Testimonials Section
 const TestimonialsSection = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  
   const testimonials = [
     {
       name: "Kovács Péter",
       role: "Családi ház építtető",
-      text: "Végre egy cég, aki tartja a szavát. Időre, a megbeszélt áron készült el a házunk. 5 csillag, mindenkinek ajánlom!",
+      text: "Végre egy cég, aki tartja a szavát. Időre, a megbeszélt áron készült el a házunk. Különösen tetszett, hogy környezetbarát megoldásokat javasoltak.",
       rating: 5
     },
     {
       name: "Nagy Eszter",
       role: "Lakásfelújítás",
-      text: "A heti fotós riportok nagyon megnyugtatóak voltak. Minden héten láttam, hol tartunk. Profi csapat!",
+      text: "A heti fotós riportok nagyon megnyugtatóak voltak. Minden héten láttam, hol tartunk. Profi, zöld szemléletű csapat!",
       rating: 5
     },
     {
       name: "Szabó János",
       role: "Tetőtér beépítés",
-      text: "Már 3 céggel próbálkoztam korábban, egyikkel sem sikerült. A Báza-Bau volt az első, aki végigvitte a projektet.",
+      text: "Már 3 céggel próbálkoztam korábban, egyikkel sem sikerült. A Báza-Bau volt az első, aki végigvitte a projektet - ráadásul energiahatékonyan.",
       rating: 5
     },
   ];
 
   return (
-    <section className="section-surface">
+    <section className="section-white">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Vélemények</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <div className="eco-badge mx-auto mb-4">
+              <Star size={18} weight="fill" />
+              Vélemények
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Amit ügyfeleink<br />
-              <span className="text-gradient">mondanak</span>
+              <span className="text-gradient-green">mondanak</span>
             </h2>
           </div>
         </SectionReveal>
@@ -785,17 +827,17 @@ const TestimonialsSection = () => {
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
             <SectionReveal key={index} delay={index * 0.1}>
-              <div className="testimonial-card h-full">
-                <Quotes size={40} className="text-amber-500/30 mb-4" weight="fill" />
-                <p className="text-zinc-300 mb-6 leading-relaxed">{testimonial.text}</p>
+              <div className="testimonial-card-eco h-full flex flex-col">
+                <Quotes size={40} className="text-green-200 mb-4" weight="fill" />
+                <p className="text-gray-600 mb-6 leading-relaxed flex-grow">{testimonial.text}</p>
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={16} className="text-amber-500" weight="fill" />
+                    <Star key={i} size={18} className="text-green-500" weight="fill" />
                   ))}
                 </div>
-                <div className="border-t border-white/10 pt-4">
-                  <div className="font-medium text-white">{testimonial.name}</div>
-                  <div className="text-zinc-500 text-sm">{testimonial.role}</div>
+                <div className="border-t border-green-100 pt-4">
+                  <div className="font-bold text-green-900">{testimonial.name}</div>
+                  <div className="text-gray-500 text-sm">{testimonial.role}</div>
                 </div>
               </div>
             </SectionReveal>
@@ -806,7 +848,7 @@ const TestimonialsSection = () => {
   );
 };
 
-// Quote Calculator / Form Section
+// Quote Form Section
 const QuoteFormSection = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -882,17 +924,20 @@ const QuoteFormSection = () => {
   };
 
   return (
-    <section id="ajanlatkerem" className="section-dark">
+    <section id="ajanlatkerem" className="section-green-light">
       <div className="container-premium">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left side - Info */}
           <SectionReveal>
-            <span className="section-label">Ajánlatkérés</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <div className="eco-badge mb-4">
+              <Envelope size={18} weight="fill" />
+              Ajánlatkérés
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900 mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Kezdjük el<br />
-              <span className="text-gradient">együtt</span>
+              <span className="text-gradient-green">együtt</span>
             </h2>
-            <p className="text-zinc-400 text-lg mb-10 leading-relaxed">
+            <p className="text-gray-600 text-lg mb-10 leading-relaxed">
               Töltse ki az űrlapot, és 48 órán belül felvesszük Önnel a kapcsolatot 
               ingyenes helyszíni felmérés egyeztetése céljából.
             </p>
@@ -900,15 +945,18 @@ const QuoteFormSection = () => {
             {/* Smart Price Estimator */}
             {estimatedPrice && (
               <motion.div 
-                className="bg-amber-500/10 border border-amber-500/30 p-6 mb-10"
+                className="price-estimator mb-10"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
               >
-                <div className="text-sm text-amber-400 mb-2">Becsült költség*</div>
-                <div className="text-3xl font-bold text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <div className="flex items-center gap-2 text-green-700 text-sm font-semibold mb-2">
+                  <CurrencyCircleDollar size={20} />
+                  Becsült költség*
+                </div>
+                <div className="text-3xl font-bold text-green-800" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   {formatPrice(estimatedPrice)} - {formatPrice(estimatedPrice * 1.2)} Ft
                 </div>
-                <div className="text-xs text-zinc-500 mt-2">
+                <div className="text-xs text-gray-500 mt-2">
                   *Tájékoztató jellegű. A pontos ár helyszíni felmérés után.
                 </div>
               </motion.div>
@@ -916,30 +964,30 @@ const QuoteFormSection = () => {
 
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-500/10 flex items-center justify-center">
-                  <Phone size={24} className="text-amber-500" />
+                <div className="icon-container-eco">
+                  <Phone size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-zinc-500">Telefonszám</div>
-                  <div className="font-medium text-white">Hamarosan elérhető</div>
+                  <div className="text-sm text-gray-500">Telefonszám</div>
+                  <div className="font-semibold text-green-800">Hamarosan elérhető</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-500/10 flex items-center justify-center">
-                  <Envelope size={24} className="text-amber-500" />
+                <div className="icon-container-eco">
+                  <Envelope size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-zinc-500">Email</div>
-                  <div className="font-medium text-white">Hamarosan elérhető</div>
+                  <div className="text-sm text-gray-500">Email</div>
+                  <div className="font-semibold text-green-800">Hamarosan elérhető</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-500/10 flex items-center justify-center">
-                  <MapPin size={24} className="text-amber-500" />
+                <div className="icon-container-eco">
+                  <MapPin size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-zinc-500">Szolgáltatási terület</div>
-                  <div className="font-medium text-white">Egész Magyarország</div>
+                  <div className="text-sm text-gray-500">Szolgáltatási terület</div>
+                  <div className="font-semibold text-green-800">Egész Magyarország</div>
                 </div>
               </div>
             </div>
@@ -947,37 +995,37 @@ const QuoteFormSection = () => {
 
           {/* Right side - Form */}
           <SectionReveal delay={0.2}>
-            <div className="calculator-container">
+            <div className="quote-form-container">
               <form onSubmit={handleSubmit} className="space-y-5" data-testid="quote-form">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-zinc-400 mb-2">Név *</label>
+                    <label className="block text-sm font-semibold text-green-800 mb-2">Név *</label>
                     <Input
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Teljes név"
                       required
-                      className="input-dark rounded-none"
+                      className="input-light"
                       data-testid="quote-form-name"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-zinc-400 mb-2">Telefon *</label>
+                    <label className="block text-sm font-semibold text-green-800 mb-2">Telefon *</label>
                     <Input
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+36 XX XXX XXXX"
                       required
-                      className="input-dark rounded-none"
+                      className="input-light"
                       data-testid="quote-form-phone"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-400 mb-2">Email *</label>
+                  <label className="block text-sm font-semibold text-green-800 mb-2">Email *</label>
                   <Input
                     type="email"
                     name="email"
@@ -985,19 +1033,19 @@ const QuoteFormSection = () => {
                     onChange={handleChange}
                     placeholder="pelda@email.hu"
                     required
-                    className="input-dark rounded-none"
+                    className="input-light"
                     data-testid="quote-form-email"
                   />
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-zinc-400 mb-2">Szolgáltatás *</label>
+                    <label className="block text-sm font-semibold text-green-800 mb-2">Szolgáltatás *</label>
                     <Select 
                       value={formData.service_type} 
                       onValueChange={(value) => handleSelectChange("service_type", value)}
                     >
-                      <SelectTrigger className="input-dark rounded-none" data-testid="quote-form-service">
+                      <SelectTrigger className="input-light" data-testid="quote-form-service">
                         <SelectValue placeholder="Válasszon" />
                       </SelectTrigger>
                       <SelectContent>
@@ -1011,12 +1059,12 @@ const QuoteFormSection = () => {
                     </Select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-zinc-400 mb-2">Méret (m²)</label>
+                    <label className="block text-sm font-semibold text-green-800 mb-2">Méret (m²)</label>
                     <Select 
                       value={formData.size} 
                       onValueChange={(value) => handleSelectChange("size", value)}
                     >
-                      <SelectTrigger className="input-dark rounded-none" data-testid="quote-form-size">
+                      <SelectTrigger className="input-light" data-testid="quote-form-size">
                         <SelectValue placeholder="Válasszon" />
                       </SelectTrigger>
                       <SelectContent>
@@ -1032,20 +1080,20 @@ const QuoteFormSection = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-400 mb-2">Helyszín *</label>
+                  <label className="block text-sm font-semibold text-green-800 mb-2">Helyszín *</label>
                   <Input
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
                     placeholder="Város, irányítószám"
                     required
-                    className="input-dark rounded-none"
+                    className="input-light"
                     data-testid="quote-form-location"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-400 mb-2">Projekt leírása *</label>
+                  <label className="block text-sm font-semibold text-green-800 mb-2">Projekt leírása *</label>
                   <Textarea
                     name="project_description"
                     value={formData.project_description}
@@ -1053,14 +1101,14 @@ const QuoteFormSection = () => {
                     placeholder="Írja le röviden, milyen munkát szeretne..."
                     required
                     rows={4}
-                    className="input-dark rounded-none resize-none"
+                    className="input-light resize-none"
                     data-testid="quote-form-description"
                   />
                 </div>
 
                 <Button 
                   type="submit" 
-                  className="btn-amber amber-glow w-full text-base"
+                  className="btn-green w-full text-base"
                   disabled={loading}
                   data-testid="quote-form-submit"
                 >
@@ -1068,7 +1116,7 @@ const QuoteFormSection = () => {
                   {!loading && <ArrowRight weight="bold" className="ml-2" size={20} />}
                 </Button>
 
-                <p className="text-xs text-zinc-600 text-center">
+                <p className="text-xs text-gray-500 text-center">
                   Az ajánlatkérés díjmentes és kötelezettségmentes.
                 </p>
               </form>
@@ -1082,26 +1130,22 @@ const QuoteFormSection = () => {
 
 // CTA Section
 const CTASection = () => (
-  <section className="py-24 md:py-32 relative overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-br from-amber-600 to-amber-800" />
-    <div 
-      className="absolute inset-0 opacity-10"
-      style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-      }}
-    />
-    
+  <section className="cta-section-eco py-24 md:py-32 relative">
     <div className="container-premium relative z-10 text-center">
       <SectionReveal>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium tracking-tight text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <div className="inline-flex items-center gap-2 bg-white/10 text-green-200 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+          <Leaf size={18} weight="fill" />
+          Környezettudatos Építkezés
+        </div>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
           Készen áll az építkezésre?
         </h2>
-        <p className="text-white/80 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-          Ne halassza tovább álmai otthonát. Vegye fel velünk a kapcsolatot most.
+        <p className="text-green-100 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+          Ne halassza tovább álmai otthonát. Építsünk együtt egy fenntartható jövőt.
         </p>
         <a href="#ajanlatkerem">
           <Button 
-            className="bg-white text-amber-700 hover:bg-zinc-100 font-semibold px-10 py-6 text-lg transition-all duration-300 shadow-2xl"
+            className="bg-white text-green-800 hover:bg-green-50 font-bold px-10 py-6 rounded-full text-lg transition-all duration-300 shadow-2xl hover:shadow-xl"
             data-testid="cta-button"
           >
             Ingyenes Konzultációt Kérek
@@ -1115,65 +1159,66 @@ const CTASection = () => (
 
 // Footer
 const Footer = () => (
-  <footer id="kapcsolat" className="bg-[#050505] py-20 relative overflow-hidden">
+  <footer id="kapcsolat" className="footer-eco py-20 relative overflow-hidden">
     <div className="container-premium relative z-10">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
         <div className="lg:col-span-2">
           <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-14 mb-6" />
-          <p className="text-zinc-500 max-w-md leading-relaxed mb-6">
+          <p className="text-green-200 max-w-md leading-relaxed mb-6">
             Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
-            Építünk, amiben élni jó.
+            Környezettudatos megoldásokkal építjük a jövőt.
           </p>
-          <div className="inline-block bg-amber-500/10 border border-amber-500/20 px-4 py-2 text-amber-500 text-sm font-medium">
+          <div className="inline-flex items-center gap-2 bg-green-700 text-green-100 px-4 py-2 rounded-full text-sm font-semibold">
+            <Leaf size={16} weight="fill" />
             Környezettudatos Építkezés
           </div>
         </div>
         
         <div>
-          <h4 className="font-semibold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Szolgáltatások</h4>
-          <ul className="space-y-3 text-zinc-500">
-            <li><a href="#szolgaltatasok" className="hover:text-amber-500 transition-colors">Kulcsrakész házépítés</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-amber-500 transition-colors">Felújítás</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-amber-500 transition-colors">Tetőfelújítás</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-amber-500 transition-colors">Bővítés</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-amber-500 transition-colors">Belsőépítészet</a></li>
+          <h4 className="font-bold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Szolgáltatások</h4>
+          <ul className="space-y-3 text-green-200">
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Kulcsrakész házépítés</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Felújítás</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Tetőfelújítás</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Bővítés</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Belsőépítészet</a></li>
           </ul>
         </div>
         
         <div>
-          <h4 className="font-semibold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Kapcsolat</h4>
-          <ul className="space-y-4 text-zinc-500">
+          <h4 className="font-bold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Kapcsolat</h4>
+          <ul className="space-y-4 text-green-200">
             <li className="flex items-center gap-3">
-              <MapPin size={18} className="text-amber-500" />
+              <MapPin size={18} className="text-green-400" />
               Egész Magyarország
             </li>
             <li className="flex items-center gap-3">
-              <Phone size={18} className="text-amber-500" />
+              <Phone size={18} className="text-green-400" />
               Hamarosan
             </li>
             <li className="flex items-center gap-3">
-              <Envelope size={18} className="text-amber-500" />
+              <Envelope size={18} className="text-green-400" />
               Hamarosan
             </li>
           </ul>
         </div>
       </div>
       
-      <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-zinc-600 text-sm">
+      <div className="border-t border-green-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-green-400 text-sm">
           © 2025 Báza-Bau Kft. Minden jog fenntartva.
         </p>
-        <div className="flex gap-6 text-zinc-600 text-sm">
-          <a href="#" className="hover:text-amber-500 transition-colors">Adatvédelem</a>
-          <a href="#" className="hover:text-amber-500 transition-colors">Impresszum</a>
-          <a href="#" className="hover:text-amber-500 transition-colors">ÁSZF</a>
+        <div className="flex gap-6 text-green-400 text-sm">
+          <a href="#" className="hover:text-white transition-colors">Adatvédelem</a>
+          <a href="#" className="hover:text-white transition-colors">Impresszum</a>
+          <a href="#" className="hover:text-white transition-colors">ÁSZF</a>
         </div>
       </div>
     </div>
     
     {/* Watermark */}
-    <div className="footer-watermark">
-      <div className="footer-brand text-center">BÁZA-BAU</div>
+    <div className="absolute bottom-0 left-0 right-0 overflow-hidden pointer-events-none">
+      <div className="footer-brand-green text-center">BÁZA-BAU</div>
     </div>
   </footer>
 );
@@ -1181,8 +1226,8 @@ const Footer = () => (
 // Main Landing Page
 const LandingPage = () => {
   return (
-    <div className="min-h-screen bg-[#0A0A0A]" data-testid="landing-page">
-      <Toaster position="top-center" theme="dark" richColors />
+    <div className="min-h-screen bg-[#FAFDFB]" data-testid="landing-page">
+      <Toaster position="top-center" richColors />
       <Header />
       <HeroSection />
       <StatsSection />
