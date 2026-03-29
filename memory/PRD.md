@@ -1,57 +1,55 @@
-# Báza-Bau Kft. - Prémium Landing Page
+# Báza-Bau Kft. - Környezetbarát Prémium Landing Page
 
 ## Eredeti Feladat
-Magas konverziójú, prémium minőségű landing oldal egy generálkivitelező cég (Báza-Bau Kft.) számára, ajánlatkérés generálása céljából.
+Magas konverziójú, prémium minőségű landing oldal egy generálkivitelező cég (Báza-Bau Kft.) számára, ajánlatkérés generálása céljából. Zöld-fehér színvilág, környezetbarát megjelenés.
 
 ## Felhasználói igények
 - **Cég:** Báza-Bau Kft.
 - **Szolgáltatási terület:** Egész Magyarország
-- **Szolgáltatások:** Teljes körű generálkivitelezés (új építés, felújítás, tetőfelújítás, bővítés, belsőépítészet, energiahatékony megoldások)
-- **Célcsoport:** Családi ház építők, befektetők, lakásfelújítók - mindenki
-- **Árpozíció:** Prémium minőség kedvező áron
-- **Stílus:** Környezetbarát, modern, okos funkciók
+- **Szolgáltatások:** Teljes körű generálkivitelezés
+- **Stílus:** Környezetbarát, zöld-fehér, modern, okos funkciók
+- **Logo:** Zöld leveles motívum
 
 ## Implementált funkciók (2025. december)
 
 ### Design
-- ✅ Prémium sötét téma (#0A0A0A háttér)
-- ✅ Arany/amber (#D97706) színsémával
+- ✅ Zöld-fehér környezetbarát téma (#22C55E, #15803D)
+- ✅ Levélmintás háttér dekorációk
 - ✅ Outfit + Manrope betűtípusok
 - ✅ Framer Motion animációk
 - ✅ Phosphor Icons ikonkészlet
-- ✅ Glassmorphism header
-- ✅ Parallax hero háttér
+- ✅ Eco badge-ek minden szekción
 
 ### Szekciók
-- ✅ Header (sticky, smart hide on scroll)
-- ✅ Hero (lebegő "legutóbbi projekt" kártya)
-- ✅ Statisztikák (animált számlálók: 150+ projekt, 5 év garancia, 100% saját csapat, 12+ év tapasztalat)
-- ✅ Probléma/Megoldás szekció (piros vs arany kontraszttal)
-- ✅ Szolgáltatások (6 kártya, hover effekttel)
-- ✅ USP szekció (6 érv, grid elrendezéssel)
-- ✅ Referenciák/Portfólió (szűrhető galéria)
-- ✅ Folyamat (5 lépéses timeline)
-- ✅ Vélemények (3 testimonial kártya)
+- ✅ Header (sticky, glass morphism)
+- ✅ Hero (eco badge-ek: Fenntartható, Energiahatékony, Víztakarékos)
+- ✅ Statisztikák (animált zöld számlálók)
+- ✅ Probléma/Megoldás szekció (piros vs zöld kontraszttal)
+- ✅ Szolgáltatások (6 kártya eco címkékkel: Energiahatékony, Fenntartható, Hőszigetelt, Zöld technológia, Ökotudatos, Passzívház)
+- ✅ USP szekció (6 érv zöld ikonokkal)
+- ✅ Referenciák (szűrhető galéria)
+- ✅ Folyamat (5 lépés zöld timeline)
+- ✅ Vélemények (testimonial kártyák)
 - ✅ Ajánlatkérő űrlap (okos árkalkulátorral)
-- ✅ CTA szekció
+- ✅ CTA szekció (zöld gradiens háttér)
 - ✅ Footer (BÁZA-BAU vízjellel)
 
 ### Okos funkciók
 - ✅ Árkalkulátor: szolgáltatás + méret alapján becsült költség
-- ✅ Animált scroll reveal
-- ✅ Parallax háttérkép
-- ✅ Smart header (eltűnik görgetésnél)
+- ✅ Animált scroll reveal minden szekción
+- ✅ Parallax hero háttérkép
+- ✅ Lebegő "Legutóbbi projekt" kártya
 
 ### Backend API-k
 - ✅ POST /api/quote-request - Ajánlatkérés mentése MongoDB-be
 - ✅ GET /api/quote-requests - Ajánlatkérések listázása
-- ✅ POST /api/contact - Kapcsolati üzenet mentése
-- ✅ GET /api/services - Szolgáltatások listázása
-- ✅ GET /api/references - Referenciák listázása
+- ✅ POST /api/contact - Kapcsolati üzenet
+- ✅ GET /api/services - Szolgáltatások
+- ✅ GET /api/references - Referenciák
 
 ## Teszt eredmények
 - Backend: 100% (7/7 teszt sikeres)
-- Frontend: 85% (kisebb viewport pozícionálási problémák mobilmenüben)
+- Frontend: 90% (toast értesítés javítva)
 
 ## Prioritásos backlog
 
@@ -62,14 +60,12 @@ Magas konverziójú, prémium minőségű landing oldal egy generálkivitelező 
 - [ ] Elérhetőségek hozzáadása (telefon, email)
 - [ ] Valós referencia képek és szövegek
 - [ ] Google Analytics integráció
-- [ ] Cookie consent
 
 ### P2 (Jó lenne - későbbi fázis)
 - [ ] Admin felület ajánlatkérések kezeléséhez
 - [ ] Email értesítés új ajánlatkérésről
 - [ ] WhatsApp integráció
-- [ ] Online időpontfoglalás konzultációra
-- [ ] Blog szekció SEO-hoz
+- [ ] SEO optimalizáció
 
 ## Technológiai stack
 - **Frontend:** React 19, Tailwind CSS, Shadcn/UI, Framer Motion

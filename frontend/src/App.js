@@ -1227,7 +1227,6 @@ const Footer = () => (
 const LandingPage = () => {
   return (
     <div className="min-h-screen bg-[#FAFDFB]" data-testid="landing-page">
-      <Toaster position="top-center" richColors />
       <Header />
       <HeroSection />
       <StatsSection />
@@ -1247,6 +1246,16 @@ const LandingPage = () => {
 function App() {
   return (
     <div className="App">
+      <Toaster 
+        position="top-center" 
+        richColors 
+        toastOptions={{
+          style: {
+            background: '#ffffff',
+            border: '1px solid #22C55E',
+          },
+        }}
+      />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
