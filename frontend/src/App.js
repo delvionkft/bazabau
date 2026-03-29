@@ -36,7 +36,12 @@ import {
   Tree,
   Recycle,
   SunHorizon,
-  Drop
+  Drop,
+  WhatsappLogo,
+  PhoneCall,
+  Calculator,
+  ChatCircleDots,
+  CaretUp
 } from "@phosphor-icons/react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
@@ -54,8 +59,8 @@ const API = `${BACKEND_URL}/api`;
 
 // Images
 const IMAGES = {
-  logo: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/a1d7zlna_Alpinista%20%20m%C3%A1solata.png",
-  logoLight: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/eid12qjm_WhatsApp%20Image%202026-03-26%20at%2023.02.17.jpeg",
+  logo: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/5nqwwkmz_Alpinista%20%20m%C3%A1solata%20%281%29.png",
+  logoLight: "https://customer-assets.emergentagent.com/job_hazepites-preview/artifacts/5nqwwkmz_Alpinista%20%20m%C3%A1solata%20%281%29.png",
   hero: "https://images.unsplash.com/photo-1630705683475-c645b897ef22?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
   portfolio1: "https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
   portfolio2: "https://images.unsplash.com/photo-1772567733000-5d5acb9ef4f9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
@@ -108,6 +113,166 @@ const SectionReveal = ({ children, delay = 0 }) => {
   );
 };
 
+// Floating Action Buttons (Smart Functions)
+const FloatingActions = () => {
+  const [showCallbackForm, setShowCallbackForm] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [callbackPhone, setCallbackPhone] = useState("");
+  const [callbackLoading, setCallbackLoading] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 500);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleCallbackSubmit = async (e) => {
+    e.preventDefault();
+    setCallbackLoading(true);
+    try {
+      await axios.post(`${API}/quote-request`, {
+        name: "Visszahívás kérés",
+        email: "callback@request.hu",
+        phone: callbackPhone,
+        service_type: "callback",
+        project_description: "Visszahívást kérek",
+        location: "N/A"
+      });
+      toast.success("Visszahívási kérését rögzítettük! Hamarosan hívjuk!");
+      setCallbackPhone("");
+      setShowCallbackForm(false);
+    } catch (error) {
+      toast.error("Hiba történt. Próbálja újra!");
+    } finally {
+      setCallbackLoading(false);
+    }
+  };
+
+  return (
+    <>
+      {/* Scroll to Top Button */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-700 transition-colors"
+            data-testid="scroll-to-top"
+          >
+            <CaretUp size={24} weight="bold" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* Callback Request Button & Form */}
+      <div className="fixed bottom-6 left-6 z-40">
+        <AnimatePresence>
+          {showCallbackForm && (
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.9 }}
+              className="absolute bottom-16 left-0 bg-white rounded-2xl shadow-2xl p-6 w-80 border border-green-100"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-green-800">Visszahívást kérek</h3>
+                <button 
+                  onClick={() => setShowCallbackForm(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <p className="text-sm text-gray-500 mb-4">
+                Adja meg telefonszámát és hamarosan hívjuk!
+              </p>
+              <form onSubmit={handleCallbackSubmit}>
+                <Input
+                  type="tel"
+                  value={callbackPhone}
+                  onChange={(e) => setCallbackPhone(e.target.value)}
+                  placeholder="+36 XX XXX XXXX"
+                  required
+                  className="input-light mb-3"
+                  data-testid="callback-phone"
+                />
+                <Button 
+                  type="submit" 
+                  className="btn-green w-full"
+                  disabled={callbackLoading}
+                  data-testid="callback-submit"
+                >
+                  {callbackLoading ? "Küldés..." : "Hívjanak vissza!"}
+                  <PhoneCall className="ml-2" size={18} />
+                </Button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setShowCallbackForm(!showCallbackForm)}
+          className={`w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors ${
+            showCallbackForm ? "bg-gray-600" : "bg-green-600 hover:bg-green-700"
+          } text-white`}
+          data-testid="callback-button"
+        >
+          {showCallbackForm ? <X size={24} /> : <PhoneCall size={24} />}
+        </motion.button>
+      </div>
+
+      {/* Quick Calculator Floating Button */}
+      <motion.a
+        href="#ajanlatkerem"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="fixed bottom-24 left-6 z-40 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-600 transition-colors"
+        data-testid="quick-calculator"
+      >
+        <Calculator size={24} />
+      </motion.a>
+    </>
+  );
+};
+
+// Live Project Counter Widget
+const LiveProjectCounter = () => {
+  const [activeProjects, setActiveProjects] = useState(7);
+  const [lastUpdate, setLastUpdate] = useState(new Date());
+
+  // Simulate live updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const variation = Math.random() > 0.7 ? (Math.random() > 0.5 ? 1 : -1) : 0;
+      setActiveProjects(prev => Math.max(3, Math.min(15, prev + variation)));
+      setLastUpdate(new Date());
+    }, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="inline-flex items-center gap-3 bg-green-50 border border-green-200 rounded-full px-4 py-2">
+      <div className="flex items-center gap-2">
+        <span className="relative flex h-3 w-3">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+        </span>
+        <span className="text-sm font-semibold text-green-700">{activeProjects} aktív projekt</span>
+      </div>
+    </div>
+  );
+};
+
 // Header Component
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -142,7 +307,7 @@ const Header = () => {
       >
         <div className="container-premium flex items-center justify-between">
           <a href="#hero" className="flex items-center">
-            <img src={IMAGES.logoLight} alt="Báza-Bau Kft." className="h-12 md:h-14 w-auto" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau Kft." className="h-20 md:h-24 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
@@ -186,7 +351,7 @@ const Header = () => {
       <div className={`mobile-menu-panel ${mobileMenuOpen ? "active" : ""}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-10">
-            <img src={IMAGES.logoLight} alt="Báza-Bau" className="h-10" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau" className="h-16" />
             <button 
               onClick={() => setMobileMenuOpen(false)}
               className="text-green-800 p-2"
@@ -250,11 +415,13 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex flex-wrap items-center gap-4 mb-6"
           >
-            <div className="eco-badge mb-6">
+            <div className="eco-badge">
               <Leaf size={18} weight="fill" />
               Környezettudatos Építkezés
             </div>
+            <LiveProjectCounter />
           </motion.div>
           
           <motion.h1
@@ -269,7 +436,7 @@ const HeroSection = () => {
           </motion.h1>
 
           <motion.p
-            className="text-lg md:text-xl text-gray-600 mb-10 max-w-xl leading-relaxed"
+            className="text-lg md:text-xl text-gray-600 mb-10 max-w-lg leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -317,30 +484,7 @@ const HeroSection = () => {
           </motion.div>
         </motion.div>
 
-        {/* Floating Smart Card */}
-        <motion.div 
-          className="floating-card-eco"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-              <CheckCircle size={24} className="text-green-600" weight="fill" />
-            </div>
-            <div>
-              <div className="text-xs text-gray-500">Legutóbbi projekt</div>
-              <div className="text-green-800 font-semibold">Családi ház - Budaörs</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 text-sm">
-            <div className="flex items-center gap-1 text-green-600">
-              <CheckCircle size={16} weight="fill" />
-              <span>Időre elkészült</span>
-            </div>
-            <div className="text-gray-500">180 m²</div>
-          </div>
-        </motion.div>
+        {/* Remove floating card from here - it was overlapping with text */}
       </div>
 
       {/* Scroll Indicator */}
@@ -1128,42 +1272,13 @@ const QuoteFormSection = () => {
   );
 };
 
-// CTA Section
-const CTASection = () => (
-  <section className="cta-section-eco py-24 md:py-32 relative">
-    <div className="container-premium relative z-10 text-center">
-      <SectionReveal>
-        <div className="inline-flex items-center gap-2 bg-white/10 text-green-200 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          <Leaf size={18} weight="fill" />
-          Környezettudatos Építkezés
-        </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
-          Készen áll az építkezésre?
-        </h2>
-        <p className="text-green-100 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-          Ne halassza tovább álmai otthonát. Építsünk együtt egy fenntartható jövőt.
-        </p>
-        <a href="#ajanlatkerem">
-          <Button 
-            className="bg-white text-green-800 hover:bg-green-50 font-bold px-10 py-6 rounded-full text-lg transition-all duration-300 shadow-2xl hover:shadow-xl"
-            data-testid="cta-button"
-          >
-            Ingyenes Konzultációt Kérek
-            <ArrowRight weight="bold" className="ml-2" size={22} />
-          </Button>
-        </a>
-      </SectionReveal>
-    </div>
-  </section>
-);
-
 // Footer
 const Footer = () => (
   <footer id="kapcsolat" className="footer-eco py-20 relative overflow-hidden">
     <div className="container-premium relative z-10">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
         <div className="lg:col-span-2">
-          <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-14 mb-6" />
+          <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-24 mb-6" />
           <p className="text-green-200 max-w-md leading-relaxed mb-6">
             Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
             Környezettudatos megoldásokkal építjük a jövőt.
@@ -1237,8 +1352,8 @@ const LandingPage = () => {
       <ProcessSection />
       <TestimonialsSection />
       <QuoteFormSection />
-      <CTASection />
       <Footer />
+      <FloatingActions />
     </div>
   );
 };
