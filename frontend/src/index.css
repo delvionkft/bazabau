@@ -135,22 +135,22 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Section styling */
 .section-white {
-  @apply py-24 md:py-32;
+  @apply py-16 md:py-24 lg:py-32;
   background-color: white;
 }
 
 .section-green-light {
-  @apply py-24 md:py-32;
+  @apply py-16 md:py-24 lg:py-32;
   background-color: var(--baza-green-50);
 }
 
 .section-green-dark {
-  @apply py-24 md:py-32;
+  @apply py-16 md:py-24 lg:py-32;
   background: linear-gradient(135deg, #14532D 0%, #166534 50%, #15803D 100%);
 }
 
 .container-premium {
-  @apply max-w-7xl mx-auto px-6 md:px-12;
+  @apply max-w-7xl mx-auto px-4 sm:px-6 md:px-12;
 }
 
 /* Button styles - Green */
@@ -353,6 +353,15 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 1;
     height: 60px;
   }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 /* Mobile menu */

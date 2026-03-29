@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
@@ -164,23 +164,23 @@ const FloatingActions = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-700 transition-colors"
+            className="fixed bottom-4 right-4 z-40 w-10 h-10 md:w-12 md:h-12 bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-700 transition-colors"
             data-testid="scroll-to-top"
           >
-            <CaretUp size={24} weight="bold" />
+            <CaretUp size={20} weight="bold" />
           </motion.button>
         )}
       </AnimatePresence>
 
       {/* Callback Request Button & Form */}
-      <div className="fixed bottom-6 left-6 z-40">
+      <div className="fixed bottom-4 left-4 z-40">
         <AnimatePresence>
           {showCallbackForm && (
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.9 }}
-              className="absolute bottom-16 left-0 bg-white rounded-2xl shadow-2xl p-6 w-80 border border-green-100"
+              className="absolute bottom-14 left-0 bg-white rounded-2xl shadow-2xl p-4 md:p-6 w-72 md:w-80 border border-green-100"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-green-800">Visszahívást kérek</h3>
@@ -222,24 +222,24 @@ const FloatingActions = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowCallbackForm(!showCallbackForm)}
-          className={`w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors ${
+          className={`w-10 h-10 md:w-14 md:h-14 rounded-full shadow-lg flex items-center justify-center transition-colors ${
             showCallbackForm ? "bg-gray-600" : "bg-green-600 hover:bg-green-700"
           } text-white`}
           data-testid="callback-button"
         >
-          {showCallbackForm ? <X size={24} /> : <PhoneCall size={24} />}
+          {showCallbackForm ? <X size={20} /> : <PhoneCall size={20} />}
         </motion.button>
       </div>
 
-      {/* Quick Calculator Floating Button */}
+      {/* Quick Calculator Floating Button - hidden on small mobile */}
       <motion.a
         href="#ajanlatkerem"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-24 left-6 z-40 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-600 transition-colors"
+        className="fixed bottom-16 md:bottom-20 left-4 z-40 w-10 h-10 md:w-14 md:h-14 bg-green-500 text-white rounded-full shadow-lg hidden sm:flex items-center justify-center hover:bg-green-600 transition-colors"
         data-testid="quick-calculator"
       >
-        <Calculator size={24} />
+        <Calculator size={20} />
       </motion.a>
     </>
   );
@@ -307,7 +307,7 @@ const Header = () => {
       >
         <div className="container-premium flex items-center justify-between">
           <a href="#hero" className="flex items-center">
-            <img src={IMAGES.logoLight} alt="Báza-Bau Kft." className="h-20 md:h-24 w-auto" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau Kft." className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
@@ -399,15 +399,15 @@ const HeroSection = () => {
       />
       <div className="hero-overlay-eco" />
       
-      {/* Leaf decorations */}
-      <div className="absolute top-32 right-20 opacity-20 animate-float">
+      {/* Leaf decorations - hidden on mobile */}
+      <div className="absolute top-32 right-20 opacity-20 animate-float hidden md:block">
         <Leaf size={80} weight="duotone" className="text-green-500" />
       </div>
-      <div className="absolute bottom-40 left-10 opacity-15 animate-float" style={{ animationDelay: '1s' }}>
+      <div className="absolute bottom-40 left-10 opacity-15 animate-float hidden md:block" style={{ animationDelay: '1s' }}>
         <Tree size={100} weight="duotone" className="text-green-600" />
       </div>
       
-      <div className="container-premium relative z-10 py-32 lg:py-0">
+      <div className="container-premium relative z-10 py-24 md:py-32 lg:py-0">
         <motion.div 
           className="max-w-3xl"
         >
@@ -425,7 +425,7 @@ const HeroSection = () => {
           </motion.div>
           
           <motion.h1
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-green-900 mb-8 leading-[1.1]"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-green-900 mb-6 md:mb-8 leading-[1.1]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -436,7 +436,7 @@ const HeroSection = () => {
           </motion.h1>
 
           <motion.p
-            className="text-lg md:text-xl text-gray-600 mb-10 max-w-lg leading-relaxed"
+            className="text-base md:text-lg lg:text-xl text-gray-600 mb-8 md:mb-10 max-w-lg leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -466,17 +466,17 @@ const HeroSection = () => {
           
           {/* Eco Features Pills */}
           <motion.div
-            className="flex flex-wrap gap-3 mt-10"
+            className="flex flex-wrap gap-2 md:gap-3 mt-8 md:mt-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.7 }}
           >
             {[
-              { icon: <Recycle size={16} />, text: "Fenntartható anyagok" },
-              { icon: <SunHorizon size={16} />, text: "Energiahatékony" },
-              { icon: <Drop size={16} />, text: "Víztakarékos" },
+              { icon: <Recycle size={14} />, text: "Fenntartható" },
+              { icon: <SunHorizon size={14} />, text: "Energiahatékony" },
+              { icon: <Drop size={14} />, text: "Víztakarékos" },
             ].map((item, idx) => (
-              <span key={idx} className="flex items-center gap-2 text-sm text-green-700 bg-white/80 px-4 py-2 rounded-full border border-green-200">
+              <span key={idx} className="flex items-center gap-1.5 text-xs md:text-sm text-green-700 bg-white/80 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-green-200">
                 {item.icon}
                 {item.text}
               </span>
@@ -687,46 +687,47 @@ const ServicesSection = () => {
         </SectionReveal>
 
         {/* Bento Grid Layout */}
-        <div className="grid lg:grid-cols-3 gap-6">
-          {/* Left Column - Service List */}
-          <div className="lg:col-span-1 space-y-3">
-            {services.map((service, index) => (
-              <SectionReveal key={index} delay={index * 0.05}>
+        <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
+          {/* Left Column - Service List - horizontal scroll on mobile */}
+          <div className="lg:col-span-1 order-2 lg:order-1">
+            <div className="flex lg:flex-col gap-2 md:gap-3 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 scrollbar-hide">
+              {services.map((service, index) => (
                 <motion.button
+                  key={index}
                   onClick={() => setActiveService(index)}
-                  className={`w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center gap-4 ${
+                  className={`flex-shrink-0 lg:flex-shrink lg:w-full text-left p-3 md:p-4 rounded-xl transition-all duration-300 flex items-center gap-3 md:gap-4 ${
                     activeService === index 
                       ? 'bg-green-600 text-white shadow-lg' 
                       : 'bg-white border border-green-100 text-green-800 hover:border-green-300 hover:shadow-md'
                   }`}
-                  whileHover={{ x: activeService === index ? 0 : 5 }}
+                  whileTap={{ scale: 0.98 }}
                   data-testid={`service-tab-${index}`}
                 >
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
+                  <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center transition-all ${
                     activeService === index 
                       ? 'bg-white/20 text-white' 
                       : 'bg-green-100 text-green-600'
                   }`}>
-                    {service.icon}
+                    {React.cloneElement(service.icon, { size: 24 })}
                   </div>
-                  <div className="flex-grow">
-                    <h3 className="font-semibold text-sm">{service.title}</h3>
-                    <span className={`text-xs ${activeService === index ? 'text-green-200' : 'text-green-500'}`}>
+                  <div className="flex-grow min-w-0">
+                    <h3 className="font-semibold text-xs md:text-sm truncate">{service.title}</h3>
+                    <span className={`text-xs ${activeService === index ? 'text-green-200' : 'text-green-500'} hidden md:block`}>
                       {service.eco}
                     </span>
                   </div>
                   <CaretRight 
-                    size={20} 
+                    size={16} 
                     weight="bold" 
-                    className={`transition-transform ${activeService === index ? 'rotate-90' : ''}`}
+                    className={`transition-transform hidden lg:block ${activeService === index ? 'rotate-90' : ''}`}
                   />
                 </motion.button>
-              </SectionReveal>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Right Column - Active Service Detail */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 order-1 lg:order-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService}
@@ -734,10 +735,10 @@ const ServicesSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
-                className="bg-white rounded-3xl border border-green-100 overflow-hidden shadow-xl h-full"
+                className="bg-white rounded-2xl md:rounded-3xl border border-green-100 overflow-hidden shadow-xl h-full"
               >
                 {/* Image */}
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-48 md:h-64 overflow-hidden">
                   <motion.img 
                     src={services[activeService].image} 
                     alt={services[activeService].title}
@@ -905,23 +906,23 @@ const USPSection = () => {
 
         {/* Live Satisfaction Counter */}
         <SectionReveal delay={0.1}>
-          <div className="flex justify-center mb-12">
+          <div className="flex justify-center mb-8 md:mb-12">
             <motion.div 
-              className="bg-white rounded-full px-6 py-3 shadow-lg border border-green-100 flex items-center gap-4"
+              className="bg-white rounded-full px-4 py-2 md:px-6 md:py-3 shadow-lg border border-green-100 flex items-center gap-2 md:gap-4"
               whileHover={{ scale: 1.02 }}
             >
               <div className="flex items-center gap-2">
-                <span className="relative flex h-3 w-3">
+                <span className="relative flex h-2.5 w-2.5 md:h-3 md:w-3">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 md:h-3 md:w-3 bg-green-500"></span>
                 </span>
-                <span className="text-sm text-gray-600">Elégedett ügyfelek:</span>
+                <span className="text-xs md:text-sm text-gray-600">Elégedett ügyfelek:</span>
               </div>
               <motion.span 
                 key={satisfactionCount}
                 initial={{ scale: 1.2, color: '#22C55E' }}
                 animate={{ scale: 1, color: '#15803D' }}
-                className="text-2xl font-bold text-green-700"
+                className="text-xl md:text-2xl font-bold text-green-700"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 {satisfactionCount}+
@@ -932,17 +933,17 @@ const USPSection = () => {
 
         {/* Savings Mode Toggle */}
         <SectionReveal delay={0.15}>
-          <div className="flex justify-center mb-10">
+          <div className="flex justify-center mb-8 md:mb-10">
             <button
               onClick={() => setShowSavings(!showSavings)}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
+              className={`flex items-center gap-2 px-4 py-2.5 md:px-6 md:py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
                 showSavings 
                   ? 'bg-green-600 text-white shadow-lg' 
                   : 'bg-white text-green-700 border-2 border-green-200 hover:border-green-400'
               }`}
               data-testid="savings-toggle"
             >
-              <CurrencyCircleDollar size={20} />
+              <CurrencyCircleDollar size={18} />
               {showSavings ? 'Megtakarítások láthatóak' : 'Mutasd a megtakarításokat'}
             </button>
           </div>
