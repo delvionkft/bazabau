@@ -699,22 +699,95 @@ const ServicesSection = () => {
   );
 };
 
-// USP Section
+// USP Section - Interactive Smart Version
 const USPSection = () => {
+  const [expandedCard, setExpandedCard] = useState(null);
+  const [hoveredCard, setHoveredCard] = useState(null);
+  const [compareMode, setCompareMode] = useState(false);
+  const [satisfactionCount, setSatisfactionCount] = useState(847);
+
+  // Simulate live satisfaction counter
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (Math.random() > 0.7) {
+        setSatisfactionCount(prev => prev + 1);
+      }
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   const usps = [
-    { icon: <Shield size={28} weight="duotone" />, title: "5 Év Garancia", desc: "Valódi fedezet, nem apróbetűs ígéret" },
-    { icon: <Users size={28} weight="duotone" />, title: "Saját Csapat", desc: "Állandó szakemberek, nem random alvállalkozók" },
-    { icon: <Clock size={28} weight="duotone" />, title: "Kötbéres Határidő", desc: "Ha késünk, mi fizetünk - szerződésben" },
-    { icon: <FileText size={28} weight="duotone" />, title: "Tételes Árajánlat", desc: "Minden sor, minden anyag - átláthatóan" },
-    { icon: <Leaf size={28} weight="duotone" />, title: "Zöld Megoldások", desc: "Környezettudatos anyagok és technológiák" },
-    { icon: <Camera size={28} weight="duotone" />, title: "Heti Fotóriport", desc: "Lássa az előrehaladást valós időben" },
+    { 
+      icon: <Shield size={32} weight="duotone" />, 
+      title: "5 Év Garancia", 
+      desc: "Valódi fedezet, nem apróbetűs ígéret",
+      details: "Teljes körű jótállás minden munkánkra. Ha bármi probléma merül fel, ingyen javítjuk - ez nem ígéret, hanem szerződésben rögzített kötelezettség.",
+      stat: "100%",
+      statLabel: "Garanciális javítás",
+      comparison: { us: "5 év teljes garancia", others: "1-2 év, sok kivétellel" },
+      color: "from-emerald-500 to-green-600"
+    },
+    { 
+      icon: <Users size={32} weight="duotone" />, 
+      title: "Saját Csapat", 
+      desc: "Állandó szakemberek, nem random alvállalkozók",
+      details: "32 főből álló saját csapatunk van. Minden szakember nálunk van alkalmazva, ismerjük őket és ők ismerik az elvárásainkat.",
+      stat: "32",
+      statLabel: "Saját szakember",
+      comparison: { us: "Fix, betanított csapat", others: "Mindig más alvállalkozó" },
+      color: "from-green-500 to-emerald-600"
+    },
+    { 
+      icon: <Clock size={32} weight="duotone" />, 
+      title: "Kötbéres Határidő", 
+      desc: "Ha késünk, mi fizetünk - szerződésben",
+      details: "Minden nap késésért napi kötbért fizetünk. Ez motivál minket, hogy időben végezzünk - és Önnek garanciát ad.",
+      stat: "98%",
+      statLabel: "Időre kész projekt",
+      comparison: { us: "Kötbér késés esetén", others: "Nincs következmény" },
+      color: "from-teal-500 to-green-600"
+    },
+    { 
+      icon: <FileText size={32} weight="duotone" />, 
+      title: "Tételes Árajánlat", 
+      desc: "Minden sor, minden anyag - átláthatóan",
+      details: "Részletes, tételes árajánlatot kap, ahol minden munkafolyamat és anyag külön szerepel. Nincs 'egyéb költség' meglepetés.",
+      stat: "0 Ft",
+      statLabel: "Rejtett költség",
+      comparison: { us: "Fix ár, tételesen", others: "Utólagos felár gyakori" },
+      color: "from-green-600 to-teal-500"
+    },
+    { 
+      icon: <Leaf size={32} weight="duotone" />, 
+      title: "Zöld Megoldások", 
+      desc: "Környezettudatos anyagok és technológiák",
+      details: "Energiahatékony megoldások, minősített anyagok, alacsony ökológiai lábnyom. Spóroljon hosszú távon a rezsivel.",
+      stat: "40%",
+      statLabel: "Rezsi megtakarítás",
+      comparison: { us: "A+ energetikai besorolás", others: "Minimum követelmény" },
+      color: "from-emerald-600 to-green-500"
+    },
+    { 
+      icon: <Camera size={32} weight="duotone" />, 
+      title: "Heti Fotóriport", 
+      desc: "Lássa az előrehaladást valós időben",
+      details: "Minden héten részletes képes beszámolót kap emailben. Bárhol is legyen, mindig látja, hol tart a projektje.",
+      stat: "52",
+      statLabel: "Riport évente",
+      comparison: { us: "Heti fotódokumentáció", others: "Ha kéri, talán..." },
+      color: "from-green-500 to-emerald-500"
+    }
   ];
 
+  const toggleCard = (index) => {
+    setExpandedCard(expandedCard === index ? null : index);
+  };
+
   return (
-    <section className="section-green-light">
+    <section className="section-green-light overflow-hidden">
       <div className="container-premium">
         <SectionReveal>
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-8">
             <div className="eco-badge mx-auto mb-4">
               <Trophy size={18} weight="fill" />
               Miért válasszon minket?
@@ -726,21 +799,200 @@ const USPSection = () => {
           </div>
         </SectionReveal>
 
+        {/* Live Satisfaction Counter */}
+        <SectionReveal delay={0.1}>
+          <div className="flex justify-center mb-12">
+            <motion.div 
+              className="bg-white rounded-full px-6 py-3 shadow-lg border border-green-100 flex items-center gap-4"
+              whileHover={{ scale: 1.02 }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span className="text-sm text-gray-600">Elégedett ügyfelek:</span>
+              </div>
+              <motion.span 
+                key={satisfactionCount}
+                initial={{ scale: 1.2, color: '#22C55E' }}
+                animate={{ scale: 1, color: '#15803D' }}
+                className="text-2xl font-bold text-green-700"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                {satisfactionCount}+
+              </motion.span>
+            </motion.div>
+          </div>
+        </SectionReveal>
+
+        {/* Compare Mode Toggle */}
+        <SectionReveal delay={0.15}>
+          <div className="flex justify-center mb-10">
+            <button
+              onClick={() => setCompareMode(!compareMode)}
+              className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
+                compareMode 
+                  ? 'bg-green-600 text-white shadow-lg' 
+                  : 'bg-white text-green-700 border-2 border-green-200 hover:border-green-400'
+              }`}
+              data-testid="compare-toggle"
+            >
+              <Target size={20} />
+              {compareMode ? 'Összehasonlítás aktív' : 'Hasonlítson össze másokkal'}
+            </button>
+          </div>
+        </SectionReveal>
+
+        {/* USP Cards Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {usps.map((usp, index) => (
-            <SectionReveal key={index} delay={index * 0.05}>
-              <div className="usp-item-eco group" data-testid={`usp-card-${index}`}>
-                <div className="icon-container-eco-dark mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {usp.icon}
+            <SectionReveal key={index} delay={index * 0.08}>
+              <motion.div 
+                className={`relative bg-white rounded-2xl border-2 transition-all duration-500 cursor-pointer overflow-hidden ${
+                  expandedCard === index 
+                    ? 'border-green-400 shadow-2xl' 
+                    : 'border-green-100 hover:border-green-300 hover:shadow-xl'
+                }`}
+                onClick={() => toggleCard(index)}
+                onMouseEnter={() => setHoveredCard(index)}
+                onMouseLeave={() => setHoveredCard(null)}
+                layout
+                data-testid={`usp-card-${index}`}
+              >
+                {/* Gradient top bar */}
+                <motion.div 
+                  className={`h-1 bg-gradient-to-r ${usp.color}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: hoveredCard === index || expandedCard === index ? 1 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  style={{ transformOrigin: 'left' }}
+                />
+
+                <div className="p-6">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-4">
+                    <motion.div 
+                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${usp.color} flex items-center justify-center text-white shadow-lg`}
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      {usp.icon}
+                    </motion.div>
+                    
+                    {/* Quick Stat Badge */}
+                    <motion.div 
+                      className="text-right"
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <div className="text-2xl font-bold text-green-600" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        {usp.stat}
+                      </div>
+                      <div className="text-xs text-gray-500">{usp.statLabel}</div>
+                    </motion.div>
+                  </div>
+
+                  {/* Title & Description */}
+                  <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                    {usp.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm mb-4">{usp.desc}</p>
+
+                  {/* Expanded Content */}
+                  <AnimatePresence>
+                    {expandedCard === index && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-4 border-t border-green-100">
+                          <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                            {usp.details}
+                          </p>
+                          
+                          {/* Comparison View */}
+                          {compareMode && (
+                            <motion.div 
+                              className="bg-green-50 rounded-xl p-4 mt-4"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                            >
+                              <div className="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                  <div className="flex items-center gap-2 text-green-700 font-semibold mb-1">
+                                    <CheckCircle size={16} weight="fill" />
+                                    Báza-Bau
+                                  </div>
+                                  <p className="text-green-600">{usp.comparison.us}</p>
+                                </div>
+                                <div>
+                                  <div className="flex items-center gap-2 text-gray-400 font-semibold mb-1">
+                                    <X size={16} weight="bold" />
+                                    Mások
+                                  </div>
+                                  <p className="text-gray-400">{usp.comparison.others}</p>
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Expand Indicator */}
+                  <div className="flex items-center justify-center mt-4">
+                    <motion.div
+                      animate={{ rotate: expandedCard === index ? 180 : 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-green-400"
+                    >
+                      <CaretRight size={20} weight="bold" style={{ transform: 'rotate(90deg)' }} />
+                    </motion.div>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                  {usp.title}
-                </h3>
-                <p className="text-gray-500 text-sm">{usp.desc}</p>
-              </div>
+
+                {/* Hover Glow Effect */}
+                <motion.div
+                  className={`absolute inset-0 bg-gradient-to-br ${usp.color} opacity-0 pointer-events-none`}
+                  animate={{ opacity: hoveredCard === index ? 0.03 : 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.div>
             </SectionReveal>
           ))}
         </div>
+
+        {/* Trust Badges */}
+        <SectionReveal delay={0.5}>
+          <div className="mt-16 text-center">
+            <p className="text-gray-500 text-sm mb-6">Megbízhatóságunkat igazolják</p>
+            <div className="flex flex-wrap justify-center items-center gap-8">
+              {[
+                { label: "ISO 9001", desc: "Minőségirányítás" },
+                { label: "ISO 14001", desc: "Környezetközpontú" },
+                { label: "MÉSZ Tag", desc: "Szakmai szövetség" },
+              ].map((badge, idx) => (
+                <motion.div
+                  key={idx}
+                  className="flex items-center gap-3 bg-white px-5 py-3 rounded-full border border-green-100 shadow-sm"
+                  whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(22, 163, 74, 0.15)' }}
+                >
+                  <CheckCircle size={20} className="text-green-500" weight="fill" />
+                  <div className="text-left">
+                    <div className="font-bold text-green-800 text-sm">{badge.label}</div>
+                    <div className="text-xs text-gray-500">{badge.desc}</div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );
