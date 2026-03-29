@@ -609,49 +609,69 @@ const ProblemSolutionSection = () => {
   );
 };
 
-// Services Section
+// Services Section - Redesigned with Bento Grid
 const ServicesSection = () => {
+  const [activeService, setActiveService] = useState(0);
+  
   const services = [
     {
-      icon: <House size={32} weight="duotone" />,
+      icon: <House size={36} weight="duotone" />,
       title: "Kulcsrakész Házépítés",
-      description: "Tervezéstől az átadásig minden egy kézben. Személyre szabott otthonok.",
-      eco: "Energiahatékony"
+      description: "Tervezéstől az átadásig minden egy kézben. Személyre szabott otthonok az Ön igényei szerint.",
+      eco: "Energiahatékony",
+      features: ["Egyedi tervezés", "Teljes dokumentáció", "Kulcsrakész átadás"],
+      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80",
+      color: "from-green-500 to-emerald-600"
     },
     {
-      icon: <Wrench size={32} weight="duotone" />,
+      icon: <Wrench size={36} weight="duotone" />,
       title: "Felújítás & Átalakítás",
       description: "Teljes körű lakás- és házfelújítás professzionális kivitelezéssel.",
-      eco: "Fenntartható"
+      eco: "Fenntartható",
+      features: ["Lakásfelújítás", "Fürdőszoba", "Konyha átalakítás"],
+      image: "https://images.unsplash.com/photo-1484154218962-a197022b25ba?w=600&q=80",
+      color: "from-emerald-500 to-teal-600"
     },
     {
-      icon: <Wall size={32} weight="duotone" />,
+      icon: <Wall size={36} weight="duotone" />,
       title: "Tetőfelújítás",
       description: "Tetőcsere, szigetelés, tetőtér-beépítés minden tetőtípushoz.",
-      eco: "Hőszigetelt"
+      eco: "Hőszigetelt",
+      features: ["Tetőcsere", "Szigetelés", "Tetőtér beépítés"],
+      image: "https://images.unsplash.com/photo-1632759145889-de0152e7f35f?w=600&q=80",
+      color: "from-teal-500 to-green-600"
     },
     {
-      icon: <Buildings size={32} weight="duotone" />,
+      icon: <Buildings size={36} weight="duotone" />,
       title: "Bővítés & Hozzáépítés",
       description: "Bővítjük otthonát úgy, mintha mindig is így lett volna.",
-      eco: "Zöld technológia"
+      eco: "Zöld technológia",
+      features: ["Emeletráépítés", "Garázs", "Terasz"],
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80",
+      color: "from-green-600 to-emerald-500"
     },
     {
-      icon: <PaintBrush size={32} weight="duotone" />,
+      icon: <PaintBrush size={36} weight="duotone" />,
       title: "Belsőépítészet",
       description: "Gépészet, villanyszerelés, burkolás, festés - minden egy kivitelezővel.",
-      eco: "Ökotudatos"
+      eco: "Ökotudatos",
+      features: ["Burkolás", "Festés", "Gépészet"],
+      image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80",
+      color: "from-emerald-600 to-green-500"
     },
     {
-      icon: <Leaf size={32} weight="duotone" />,
+      icon: <Leaf size={36} weight="duotone" />,
       title: "Energiahatékony Megoldások",
       description: "Hőszigetelés, napelem előkészítés, passzívház elemek.",
-      eco: "Passzívház"
+      eco: "Passzívház",
+      features: ["Hőszigetelés", "Napelem", "Passzívház"],
+      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+      color: "from-green-500 to-teal-500"
     }
   ];
 
   return (
-    <section id="szolgaltatasok" className="section-white">
+    <section id="szolgaltatasok" className="section-white overflow-hidden">
       <div className="container-premium">
         <SectionReveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -666,33 +686,117 @@ const ServicesSection = () => {
           </div>
         </SectionReveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <SectionReveal key={index} delay={index * 0.1}>
-              <div 
-                className="service-card-eco group cursor-pointer"
-                data-testid={`service-card-${index}`}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="icon-container-eco group-hover:bg-green-600 group-hover:text-white transition-all duration-300">
+        {/* Bento Grid Layout */}
+        <div className="grid lg:grid-cols-3 gap-6">
+          {/* Left Column - Service List */}
+          <div className="lg:col-span-1 space-y-3">
+            {services.map((service, index) => (
+              <SectionReveal key={index} delay={index * 0.05}>
+                <motion.button
+                  onClick={() => setActiveService(index)}
+                  className={`w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center gap-4 ${
+                    activeService === index 
+                      ? 'bg-green-600 text-white shadow-lg' 
+                      : 'bg-white border border-green-100 text-green-800 hover:border-green-300 hover:shadow-md'
+                  }`}
+                  whileHover={{ x: activeService === index ? 0 : 5 }}
+                  data-testid={`service-tab-${index}`}
+                >
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
+                    activeService === index 
+                      ? 'bg-white/20 text-white' 
+                      : 'bg-green-100 text-green-600'
+                  }`}>
                     {service.icon}
                   </div>
-                  <span className="text-xs text-green-600 bg-green-50 px-3 py-1 rounded-full font-medium">
-                    {service.eco}
-                  </span>
+                  <div className="flex-grow">
+                    <h3 className="font-semibold text-sm">{service.title}</h3>
+                    <span className={`text-xs ${activeService === index ? 'text-green-200' : 'text-green-500'}`}>
+                      {service.eco}
+                    </span>
+                  </div>
+                  <CaretRight 
+                    size={20} 
+                    weight="bold" 
+                    className={`transition-transform ${activeService === index ? 'rotate-90' : ''}`}
+                  />
+                </motion.button>
+              </SectionReveal>
+            ))}
+          </div>
+
+          {/* Right Column - Active Service Detail */}
+          <div className="lg:col-span-2">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeService}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="bg-white rounded-3xl border border-green-100 overflow-hidden shadow-xl h-full"
+              >
+                {/* Image */}
+                <div className="relative h-64 overflow-hidden">
+                  <motion.img 
+                    src={services[activeService].image} 
+                    alt={services[activeService].title}
+                    className="w-full h-full object-cover"
+                    initial={{ scale: 1.1 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5 }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  
+                  {/* Eco Badge on Image */}
+                  <div className="absolute top-4 left-4">
+                    <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-semibold bg-gradient-to-r ${services[activeService].color}`}>
+                      <Leaf size={16} weight="fill" />
+                      {services[activeService].eco}
+                    </span>
+                  </div>
+                  
+                  {/* Title on Image */}
+                  <div className="absolute bottom-4 left-6 right-6">
+                    <h3 className="text-2xl md:text-3xl font-bold text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                      {services[activeService].title}
+                    </h3>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold text-green-900 mb-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                  {service.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed flex-grow">
-                  {service.description}
-                </p>
-                <div className="mt-6 flex items-center gap-2 text-green-600 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Részletek <CaretRight size={16} weight="bold" />
+
+                {/* Content */}
+                <div className="p-6 md:p-8">
+                  <p className="text-gray-600 text-base leading-relaxed mb-6">
+                    {services[activeService].description}
+                  </p>
+
+                  {/* Features */}
+                  <div className="flex flex-wrap gap-3 mb-6">
+                    {services[activeService].features.map((feature, idx) => (
+                      <motion.span
+                        key={idx}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: idx * 0.1 }}
+                        className="flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-medium"
+                      >
+                        <CheckCircle size={16} weight="fill" />
+                        {feature}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  {/* CTA */}
+                  <a href="#ajanlatkerem">
+                    <Button className="btn-green">
+                      Ajánlatot kérek
+                      <ArrowRight weight="bold" className="ml-2" size={18} />
+                    </Button>
+                  </a>
                 </div>
-              </div>
-            </SectionReveal>
-          ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
@@ -703,7 +807,7 @@ const ServicesSection = () => {
 const USPSection = () => {
   const [expandedCard, setExpandedCard] = useState(null);
   const [hoveredCard, setHoveredCard] = useState(null);
-  const [compareMode, setCompareMode] = useState(false);
+  const [showSavings, setShowSavings] = useState(false);
   const [satisfactionCount, setSatisfactionCount] = useState(847);
 
   // Simulate live satisfaction counter
@@ -724,7 +828,7 @@ const USPSection = () => {
       details: "Teljes körű jótállás minden munkánkra. Ha bármi probléma merül fel, ingyen javítjuk - ez nem ígéret, hanem szerződésben rögzített kötelezettség.",
       stat: "100%",
       statLabel: "Garanciális javítás",
-      comparison: { us: "5 év teljes garancia", others: "1-2 év, sok kivétellel" },
+      savings: { amount: "500.000+ Ft", desc: "Megtakarítás utólagos javításokon" },
       color: "from-emerald-500 to-green-600"
     },
     { 
@@ -734,7 +838,7 @@ const USPSection = () => {
       details: "32 főből álló saját csapatunk van. Minden szakember nálunk van alkalmazva, ismerjük őket és ők ismerik az elvárásainkat.",
       stat: "32",
       statLabel: "Saját szakember",
-      comparison: { us: "Fix, betanított csapat", others: "Mindig más alvállalkozó" },
+      savings: { amount: "Gyorsabb", desc: "30%-kal rövidebb kivitelezési idő" },
       color: "from-green-500 to-emerald-600"
     },
     { 
@@ -744,7 +848,7 @@ const USPSection = () => {
       details: "Minden nap késésért napi kötbért fizetünk. Ez motivál minket, hogy időben végezzünk - és Önnek garanciát ad.",
       stat: "98%",
       statLabel: "Időre kész projekt",
-      comparison: { us: "Kötbér késés esetén", others: "Nincs következmény" },
+      savings: { amount: "0 Ft", desc: "Extra albérleti költség csúszás miatt" },
       color: "from-teal-500 to-green-600"
     },
     { 
@@ -754,7 +858,7 @@ const USPSection = () => {
       details: "Részletes, tételes árajánlatot kap, ahol minden munkafolyamat és anyag külön szerepel. Nincs 'egyéb költség' meglepetés.",
       stat: "0 Ft",
       statLabel: "Rejtett költség",
-      comparison: { us: "Fix ár, tételesen", others: "Utólagos felár gyakori" },
+      savings: { amount: "10-15%", desc: "Megspórolt utólagos felár" },
       color: "from-green-600 to-teal-500"
     },
     { 
@@ -764,7 +868,7 @@ const USPSection = () => {
       details: "Energiahatékony megoldások, minősített anyagok, alacsony ökológiai lábnyom. Spóroljon hosszú távon a rezsivel.",
       stat: "40%",
       statLabel: "Rezsi megtakarítás",
-      comparison: { us: "A+ energetikai besorolás", others: "Minimum követelmény" },
+      savings: { amount: "200.000 Ft/év", desc: "Éves rezsi megtakarítás átlagosan" },
       color: "from-emerald-600 to-green-500"
     },
     { 
@@ -774,7 +878,7 @@ const USPSection = () => {
       details: "Minden héten részletes képes beszámolót kap emailben. Bárhol is legyen, mindig látja, hol tart a projektje.",
       stat: "52",
       statLabel: "Riport évente",
-      comparison: { us: "Heti fotódokumentáció", others: "Ha kéri, talán..." },
+      savings: { amount: "Nyugalom", desc: "Teljes átláthatóság és kontroll" },
       color: "from-green-500 to-emerald-500"
     }
   ];
@@ -826,20 +930,20 @@ const USPSection = () => {
           </div>
         </SectionReveal>
 
-        {/* Compare Mode Toggle */}
+        {/* Savings Mode Toggle */}
         <SectionReveal delay={0.15}>
           <div className="flex justify-center mb-10">
             <button
-              onClick={() => setCompareMode(!compareMode)}
+              onClick={() => setShowSavings(!showSavings)}
               className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                compareMode 
+                showSavings 
                   ? 'bg-green-600 text-white shadow-lg' 
                   : 'bg-white text-green-700 border-2 border-green-200 hover:border-green-400'
               }`}
-              data-testid="compare-toggle"
+              data-testid="savings-toggle"
             >
-              <Target size={20} />
-              {compareMode ? 'Összehasonlítás aktív' : 'Hasonlítson össze másokkal'}
+              <CurrencyCircleDollar size={20} />
+              {showSavings ? 'Megtakarítások láthatóak' : 'Mutasd a megtakarításokat'}
             </button>
           </div>
         </SectionReveal>
@@ -900,6 +1004,30 @@ const USPSection = () => {
                   </h3>
                   <p className="text-gray-500 text-sm mb-4">{usp.desc}</p>
 
+                  {/* Savings Badge - Always visible when toggled */}
+                  <AnimatePresence>
+                    {showSavings && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-3 mb-4"
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                            <CurrencyCircleDollar size={18} className="text-white" weight="fill" />
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-green-700" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                              {usp.savings.amount}
+                            </div>
+                            <div className="text-xs text-green-600">{usp.savings.desc}</div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
                   {/* Expanded Content */}
                   <AnimatePresence>
                     {expandedCard === index && (
@@ -911,35 +1039,9 @@ const USPSection = () => {
                         className="overflow-hidden"
                       >
                         <div className="pt-4 border-t border-green-100">
-                          <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                          <p className="text-gray-600 text-sm leading-relaxed">
                             {usp.details}
                           </p>
-                          
-                          {/* Comparison View */}
-                          {compareMode && (
-                            <motion.div 
-                              className="bg-green-50 rounded-xl p-4 mt-4"
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                            >
-                              <div className="grid grid-cols-2 gap-4 text-sm">
-                                <div>
-                                  <div className="flex items-center gap-2 text-green-700 font-semibold mb-1">
-                                    <CheckCircle size={16} weight="fill" />
-                                    Báza-Bau
-                                  </div>
-                                  <p className="text-green-600">{usp.comparison.us}</p>
-                                </div>
-                                <div>
-                                  <div className="flex items-center gap-2 text-gray-400 font-semibold mb-1">
-                                    <X size={16} weight="bold" />
-                                    Mások
-                                  </div>
-                                  <p className="text-gray-400">{usp.comparison.others}</p>
-                                </div>
-                              </div>
-                            </motion.div>
-                          )}
                         </div>
                       </motion.div>
                     )}
@@ -967,32 +1069,6 @@ const USPSection = () => {
             </SectionReveal>
           ))}
         </div>
-
-        {/* Trust Badges */}
-        <SectionReveal delay={0.5}>
-          <div className="mt-16 text-center">
-            <p className="text-gray-500 text-sm mb-6">Megbízhatóságunkat igazolják</p>
-            <div className="flex flex-wrap justify-center items-center gap-8">
-              {[
-                { label: "ISO 9001", desc: "Minőségirányítás" },
-                { label: "ISO 14001", desc: "Környezetközpontú" },
-                { label: "MÉSZ Tag", desc: "Szakmai szövetség" },
-              ].map((badge, idx) => (
-                <motion.div
-                  key={idx}
-                  className="flex items-center gap-3 bg-white px-5 py-3 rounded-full border border-green-100 shadow-sm"
-                  whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(22, 163, 74, 0.15)' }}
-                >
-                  <CheckCircle size={20} className="text-green-500" weight="fill" />
-                  <div className="text-left">
-                    <div className="font-bold text-green-800 text-sm">{badge.label}</div>
-                    <div className="text-xs text-gray-500">{badge.desc}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </SectionReveal>
       </div>
     </section>
   );
