@@ -202,7 +202,30 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Navigation link */
 .nav-link-eco {
-  @apply text-green-800 hover:text-green-600 transition-colors duration-300 text-sm font-medium tracking-wide;
+  @apply text-green-800 transition-colors duration-300 text-sm font-medium tracking-wide;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link-eco::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  border-radius: 1px;
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), left 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-link-eco:hover {
+  color: #16a34a;
+}
+
+.nav-link-eco:hover::after {
+  width: 100%;
+  left: 0;
 }
 
 /* USP item */

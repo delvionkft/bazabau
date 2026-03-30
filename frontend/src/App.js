@@ -312,14 +312,20 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-10">
-            {navLinks.map((link) => (
-              <a
+            {navLinks.map((link, index) => (
+              <motion.a
                 key={link.href}
                 href={link.href}
                 className="nav-link-eco"
+                data-testid={`nav-link-${index}`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 * index }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
               >
                 {link.label}
-              </a>
+              </motion.a>
             ))}
           </nav>
 
@@ -809,7 +815,7 @@ const USPSection = () => {
   const [expandedCard, setExpandedCard] = useState(null);
   const [hoveredCard, setHoveredCard] = useState(null);
   const [showSavings, setShowSavings] = useState(false);
-  const [satisfactionCount, setSatisfactionCount] = useState(847);
+  const [satisfactionCount, setSatisfactionCount] = useState(150);
 
   // Simulate live satisfaction counter
   useEffect(() => {
@@ -1602,27 +1608,59 @@ const QuoteFormSection = () => {
 };
 
 // Footer
-const Footer = () => (
-  <footer id="kapcsolat" className="footer-eco py-20 relative overflow-hidden">
-    <div className="container-premium relative z-10">
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
-        <div className="lg:col-span-2">
-          <div className="inline-block bg-white rounded-2xl p-4 mb-6 shadow-lg">
-            <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-16" />
+const Footer = () => {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  return (
+    <footer 
+      id="kapcsolat" 
+      className="footer-eco py-16 md:py-20 relative overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Animated top strip on hover */}
+      <motion.div 
+        className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-400 via-emerald-300 to-green-500"
+        initial={{ scaleX: 0, opacity: 0 }}
+        animate={{ 
+          scaleX: isHovered ? 1 : 0, 
+          opacity: isHovered ? 1 : 0 
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        style={{ transformOrigin: "left" }}
+      />
+      
+      {/* Secondary animated glow strip */}
+      <motion.div 
+        className="absolute top-0 left-0 right-0 h-1"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isHovered ? 1 : 0 }}
+        transition={{ duration: 0.3, delay: 0.2 }}
+        style={{
+          background: "linear-gradient(90deg, transparent, rgba(134, 239, 172, 0.8), transparent)",
+          filter: "blur(4px)"
+        }}
+      />
+      
+      <div className="container-premium relative z-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-12 md:mb-16">
+          <div className="lg:col-span-2">
+            <div className="inline-block bg-white rounded-2xl p-3 md:p-4 mb-6 shadow-lg">
+              <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-12 md:h-16" />
+            </div>
+            <p className="text-green-200 max-w-md leading-relaxed mb-6 text-sm md:text-base">
+              Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
+              Környezettudatos megoldásokkal építjük a jövőt.
+            </p>
+            <div className="inline-flex items-center gap-2 bg-green-700 text-green-100 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold">
+              <Leaf size={14} weight="fill" />
+              Környezettudatos Építkezés
+            </div>
           </div>
-          <p className="text-green-200 max-w-md leading-relaxed mb-6">
-            Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
-            Környezettudatos megoldásokkal építjük a jövőt.
-          </p>
-          <div className="inline-flex items-center gap-2 bg-green-700 text-green-100 px-4 py-2 rounded-full text-sm font-semibold">
-            <Leaf size={16} weight="fill" />
-            Környezettudatos Építkezés
-          </div>
-        </div>
         
         <div>
-          <h4 className="font-bold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Szolgáltatások</h4>
-          <ul className="space-y-3 text-green-200">
+          <h4 className="font-bold text-white mb-4 md:mb-6 text-sm md:text-base" style={{ fontFamily: "'Outfit', sans-serif" }}>Szolgáltatások</h4>
+          <ul className="space-y-2 md:space-y-3 text-green-200 text-sm">
             <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Kulcsrakész házépítés</a></li>
             <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Felújítás</a></li>
             <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Tetőfelújítás</a></li>
@@ -1632,29 +1670,29 @@ const Footer = () => (
         </div>
         
         <div>
-          <h4 className="font-bold text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>Kapcsolat</h4>
-          <ul className="space-y-4 text-green-200">
+          <h4 className="font-bold text-white mb-4 md:mb-6 text-sm md:text-base" style={{ fontFamily: "'Outfit', sans-serif" }}>Kapcsolat</h4>
+          <ul className="space-y-3 md:space-y-4 text-green-200 text-sm">
             <li className="flex items-center gap-3">
-              <MapPin size={18} className="text-green-400" />
+              <MapPin size={16} className="text-green-400" />
               Egész Magyarország
             </li>
             <li className="flex items-center gap-3">
-              <Phone size={18} className="text-green-400" />
+              <Phone size={16} className="text-green-400" />
               Hamarosan
             </li>
             <li className="flex items-center gap-3">
-              <Envelope size={18} className="text-green-400" />
+              <Envelope size={16} className="text-green-400" />
               Hamarosan
             </li>
           </ul>
         </div>
       </div>
       
-      <div className="border-t border-green-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-green-400 text-sm">
+      <div className="border-t border-green-700 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-green-400 text-xs md:text-sm">
           © 2025 Báza-Bau Kft. Minden jog fenntartva.
         </p>
-        <div className="flex gap-6 text-green-400 text-sm">
+        <div className="flex gap-4 md:gap-6 text-green-400 text-xs md:text-sm">
           <a href="#" className="hover:text-white transition-colors">Adatvédelem</a>
           <a href="#" className="hover:text-white transition-colors">Impresszum</a>
           <a href="#" className="hover:text-white transition-colors">ÁSZF</a>
@@ -1667,7 +1705,8 @@ const Footer = () => (
       <div className="footer-brand-green text-center">BÁZA-BAU</div>
     </div>
   </footer>
-);
+  );
+};
 
 // Main Landing Page
 const LandingPage = () => {

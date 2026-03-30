@@ -1,74 +1,54 @@
-# Báza-Bau Kft. - Környezetbarát Prémium Landing Page
+# Báza-Bau Kft. Landing Page - PRD
 
-## Eredeti Feladat
-Magas konverziójú, prémium minőségű landing oldal egy generálkivitelező cég (Báza-Bau Kft.) számára, ajánlatkérés generálása céljából. Zöld-fehér színvilág, környezetbarát megjelenés.
+## Original Problem Statement
+Premium, high-conversion landing page for "Báza-Bau Kft." general contractor company. Green/white eco-friendly theme, smart interactive features, generating quote requests.
 
-## Felhasználói igények
-- **Cég:** Báza-Bau Kft.
-- **Szolgáltatási terület:** Egész Magyarország
-- **Szolgáltatások:** Teljes körű generálkivitelezés
-- **Stílus:** Környezetbarát, zöld-fehér, modern, okos funkciók
-- **Logo:** Zöld leveles motívum
+## User Personas
+- Potential customers looking for renovation, construction, roofing services
+- Hungarian-speaking audience
 
-## Implementált funkciók (2025. december)
+## Core Requirements
+- Sections: Hero, Problem+Solution, Services, "Why Us?" (USP), References, Process, CTA
+- Green/white eco-friendly color scheme
+- Premium quality feel with smart interactive features
+- Mobile responsive
+- Quote request form with backend storage
 
-### Design
-- ✅ Zöld-fehér környezetbarát téma (#22C55E, #15803D)
-- ✅ Levélmintás háttér dekorációk
-- ✅ Outfit + Manrope betűtípusok
-- ✅ Framer Motion animációk
-- ✅ Phosphor Icons ikonkészlet
-- ✅ Eco badge-ek minden szekción
+## Tech Stack
+- Frontend: React, Tailwind CSS, Framer Motion, Phosphor Icons, Shadcn UI
+- Backend: FastAPI, MongoDB (Motor), Pydantic
+- Images: Unsplash (placeholder)
 
-### Szekciók
-- ✅ Header (sticky, glass morphism)
-- ✅ Hero (eco badge-ek: Fenntartható, Energiahatékony, Víztakarékos)
-- ✅ Statisztikák (animált zöld számlálók)
-- ✅ Probléma/Megoldás szekció (piros vs zöld kontraszttal)
-- ✅ Szolgáltatások (6 kártya eco címkékkel: Energiahatékony, Fenntartható, Hőszigetelt, Zöld technológia, Ökotudatos, Passzívház)
-- ✅ USP szekció (6 érv zöld ikonokkal)
-- ✅ Referenciák (szűrhető galéria)
-- ✅ Folyamat (5 lépés zöld timeline)
-- ✅ Vélemények (testimonial kártyák)
-- ✅ Ajánlatkérő űrlap (okos árkalkulátorral)
-- ✅ CTA szekció (zöld gradiens háttér)
-- ✅ Footer (BÁZA-BAU vízjellel)
+## Architecture
+```
+/app
+├── backend/
+│   ├── server.py (FastAPI - POST /api/quote-request)
+│   ├── requirements.txt
+│   └── .env
+├── frontend/
+│   ├── public/index.html (title: Báza-Bau Kft., custom favicon)
+│   ├── src/
+│   │   ├── App.js (All components)
+│   │   ├── App.css
+│   │   └── index.css (Tailwind + custom styles)
+│   └── .env
+└── memory/PRD.md
+```
 
-### Okos funkciók
-- ✅ Árkalkulátor: szolgáltatás + méret alapján becsült költség
-- ✅ Animált scroll reveal minden szekción
-- ✅ Parallax hero háttérkép
-- ✅ Lebegő "Legutóbbi projekt" kártya
+## What's Been Implemented
+- [x] Full responsive landing page with all sections
+- [x] Green/white eco-friendly theme
+- [x] Framer Motion animations (scroll reveals, interactive components)
+- [x] Smart features (floating callback, live counters, tabbed services, expandable USP cards)
+- [x] FastAPI backend for quote submissions
+- [x] Mobile optimization
+- [x] Footer hover animation strip
+- [x] Document title "Báza-Bau Kft." and custom favicon (Feb 2026)
+- [x] Header nav link hover animations with underline + scale (Feb 2026)
 
-### Backend API-k
-- ✅ POST /api/quote-request - Ajánlatkérés mentése MongoDB-be
-- ✅ GET /api/quote-requests - Ajánlatkérések listázása
-- ✅ POST /api/contact - Kapcsolati üzenet
-- ✅ GET /api/services - Szolgáltatások
-- ✅ GET /api/references - Referenciák
-
-## Teszt eredmények
-- Backend: 100% (7/7 teszt sikeres)
-- Frontend: 90% (toast értesítés javítva)
-
-## Prioritásos backlog
-
-### P0 (Kritikus - most)
-- ✅ Minden alapfunkció implementálva
-
-### P1 (Fontos - következő iteráció)
-- [ ] Elérhetőségek hozzáadása (telefon, email)
-- [ ] Valós referencia képek és szövegek
-- [ ] Google Analytics integráció
-
-### P2 (Jó lenne - későbbi fázis)
-- [ ] Admin felület ajánlatkérések kezeléséhez
-- [ ] Email értesítés új ajánlatkérésről
-- [ ] WhatsApp integráció
-- [ ] SEO optimalizáció
-
-## Technológiai stack
-- **Frontend:** React 19, Tailwind CSS, Shadcn/UI, Framer Motion
-- **Backend:** FastAPI, MongoDB
-- **Ikonok:** Phosphor Icons
-- **Nyelv:** Magyar
+## Backlog
+- P1: Replace placeholder text with real contact details (phone, email)
+- P1: Upload and integrate real reference pictures
+- P2: WhatsApp chat button integration (pending user confirmation)
+- P2: Refactor App.js (1700+ lines) into separate component files
