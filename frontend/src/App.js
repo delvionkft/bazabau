@@ -1379,7 +1379,7 @@ const QuoteFormSection = () => {
       case 2: return formData.area_size !== "";
       case 3: return formData.property_type !== "";
       case 4: return formData.timeline !== "";
-      case 5: return true;
+      case 5: return formData.project_description.trim() !== "";
       case 6: return formData.name.trim() !== "" && formData.phone.trim() !== "";
       default: return false;
     }
@@ -1657,7 +1657,7 @@ const QuoteFormSection = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-semibold text-cyan-800 mb-2">Projekt leírása</label>
+                          <label className="block text-sm font-semibold text-cyan-800 mb-2">Projekt leírása *</label>
                           <Textarea
                             value={formData.project_description}
                             onChange={(e) => setFormData({ ...formData, project_description: e.target.value })}
