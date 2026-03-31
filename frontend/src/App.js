@@ -46,13 +46,6 @@ import {
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import { Textarea } from "./components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./components/ui/select";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -1327,80 +1320,124 @@ const TestimonialsSection = () => {
   );
 };
 
-// Quote Form Section
+// Quote Form Section - 6-Step Questionnaire
 const QuoteFormSection = () => {
+  const [step, setStep] = useState(1);
+  const totalSteps = 6;
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service_type: "",
+    services: [],
+    custom_service: "",
+    area_size: "",
+    property_type: "",
+    timeline: "",
     location: "",
     project_description: "",
-    budget_range: "",
-    size: ""
+    name: "",
+    phone: "",
+    email: "",
   });
-  const [loading, setLoading] = useState(false);
-  const [estimatedPrice, setEstimatedPrice] = useState(null);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const serviceOptions = [
+    { id: "hazepites", label: "Kulcsrakész Házépítés", icon: <House size={22} weight="duotone" /> },
+    { id: "felujitas", label: "Felújítás & Átalakítás", icon: <Wrench size={22} weight="duotone" /> },
+    { id: "tetofelujitas", label: "Tetőfelújítás", icon: <Wall size={22} weight="duotone" /> },
+    { id: "bovites", label: "Bővítés & Hozzáépítés", icon: <Buildings size={22} weight="duotone" /> },
+    { id: "belsoepiteszet", label: "Belsőépítészet", icon: <PaintBrush size={22} weight="duotone" /> },
+    { id: "energia", label: "Energiahatékony Megoldások", icon: <Leaf size={22} weight="duotone" /> },
+  ];
+
+  const areaSizeOptions = [
+    { id: "small", label: "50 m² alatt" },
+    { id: "medium", label: "50 – 100 m²" },
+    { id: "large", label: "100 – 200 m²" },
+    { id: "xlarge", label: "200 m² felett" },
+    { id: "unknown", label: "Nem tudom még" },
+  ];
+
+  const propertyOptions = [
+    { id: "csaladi-haz", label: "Családi ház", icon: <House size={22} weight="duotone" /> },
+    { id: "lakas", label: "Társasházi lakás", icon: <Buildings size={22} weight="duotone" /> },
+    { id: "uzleti", label: "Üzleti / ipari ingatlan", icon: <Buildings size={22} weight="duotone" /> },
+    { id: "egyeb", label: "Egyéb", icon: <HardHat size={22} weight="duotone" /> },
+  ];
+
+  const timelineOptions = [
+    { id: "urgent", label: "Sürgős (1-2 héten belül)" },
+    { id: "1-3-month", label: "1-3 hónapon belül" },
+    { id: "3-6-month", label: "3-6 hónapon belül" },
+    { id: "flexible", label: "Rugalmas, nem sürgős" },
+  ];
+
+  const stepLabels = ["Szolgáltatás", "Terület", "Ingatlan", "Időzítés", "Részletek", "Elérhetőség"];
+
+  const toggleService = (id) => {
+    setFormData(prev => ({
+      ...prev,
+      services: prev.services.includes(id)
+        ? prev.services.filter(s => s !== id)
+        : [...prev.services, id]
+    }));
   };
 
-  const handleSelectChange = (name, value) => {
-    setFormData({ ...formData, [name]: value });
-    
-    // Smart calculator logic
-    if (name === "size" || name === "service_type") {
-      const size = name === "size" ? value : formData.size;
-      const service = name === "service_type" ? value : formData.service_type;
-      
-      if (size && service) {
-        const sizeNum = parseInt(size);
-        let pricePerSqm = 0;
-        
-        switch(service) {
-          case "new-build": pricePerSqm = 450000; break;
-          case "renovation": pricePerSqm = 180000; break;
-          case "roofing": pricePerSqm = 120000; break;
-          case "extension": pricePerSqm = 380000; break;
-          default: pricePerSqm = 200000;
-        }
-        
-        const total = sizeNum * pricePerSqm;
-        setEstimatedPrice(total);
-      }
+  const canProceed = () => {
+    switch(step) {
+      case 1: return formData.services.length > 0 || formData.custom_service.trim() !== "";
+      case 2: return formData.area_size !== "";
+      case 3: return formData.property_type !== "";
+      case 4: return formData.timeline !== "";
+      case 5: return true;
+      case 6: return formData.name.trim() !== "" && formData.phone.trim() !== "";
+      default: return false;
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     setLoading(true);
-    
     try {
       await axios.post(`${API}/quote-request`, formData);
-      toast.success("Köszönjük! Ajánlatkérését megkaptuk, hamarosan felvesszük Önnel a kapcsolatot!");
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        service_type: "",
-        location: "",
-        project_description: "",
-        budget_range: "",
-        size: ""
-      });
-      setEstimatedPrice(null);
+      setSubmitted(true);
+      toast.success("Köszönjük! Hamarosan felvesszük Önnel a kapcsolatot!");
     } catch (error) {
       toast.error("Hiba történt. Kérjük, próbálja újra!");
-      console.error(error);
     } finally {
       setLoading(false);
     }
   };
 
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat('hu-HU').format(price);
-  };
+  const progressPercent = (step / totalSteps) * 100;
+
+  if (submitted) {
+    return (
+      <section id="ajanlatkerem" className="section-green-light">
+        <div className="container-premium">
+          <motion.div
+            className="max-w-xl mx-auto text-center py-16"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+          >
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <CheckCircle size={48} weight="fill" className="text-green-600" />
+            </div>
+            <h2 className="text-3xl font-bold text-green-900 mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
+              Igényfelmérés elküldve!
+            </h2>
+            <p className="text-gray-600 text-lg mb-6">
+              Köszönjük! 24 órán belül visszahívjuk, és egyeztetjük a díjmentes helyszíni felmérés időpontját.
+            </p>
+            <Button
+              className="btn-green"
+              onClick={() => { setSubmitted(false); setStep(1); setFormData({ services: [], custom_service: "", area_size: "", property_type: "", timeline: "", location: "", project_description: "", name: "", phone: "", email: "" }); }}
+              data-testid="questionnaire-new"
+            >
+              Új igényfelmérés
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="ajanlatkerem" className="section-green-light">
@@ -1410,36 +1447,15 @@ const QuoteFormSection = () => {
           <SectionReveal>
             <div className="eco-badge mb-4">
               <Envelope size={18} weight="fill" />
-              Ajánlatkérés
+              Igényfelmérés
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-green-900 mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
-              Kezdjük el<br />
-              <span className="text-gradient-green">együtt</span>
+              Kérjen<br />
+              <span className="text-gradient-green">ajánlatot</span>
             </h2>
             <p className="text-gray-600 text-lg mb-10 leading-relaxed">
-              Töltse ki az űrlapot, és 48 órán belül felvesszük Önnel a kapcsolatot 
-              ingyenes helyszíni felmérés egyeztetése céljából.
+              Töltse ki az igényfelmérést, és <strong>24 órán belül visszahívjuk</strong>. A helyszíni felmérés és az árajánlat <strong>díjmentes</strong>, kötelezettség nélkül.
             </p>
-
-            {/* Smart Price Estimator */}
-            {estimatedPrice && (
-              <motion.div 
-                className="price-estimator mb-10"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-              >
-                <div className="flex items-center gap-2 text-green-700 text-sm font-semibold mb-2">
-                  <CurrencyCircleDollar size={20} />
-                  Becsült költség*
-                </div>
-                <div className="text-3xl font-bold text-green-800" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                  {formatPrice(estimatedPrice)} - {formatPrice(estimatedPrice * 1.2)} Ft
-                </div>
-                <div className="text-xs text-gray-500 mt-2">
-                  *Tájékoztató jellegű. A pontos ár helyszíni felmérés után.
-                </div>
-              </motion.div>
-            )}
 
             <div className="space-y-6">
               <div className="flex items-center gap-4">
@@ -1470,135 +1486,288 @@ const QuoteFormSection = () => {
                 </div>
               </div>
             </div>
+
+            <div className="mt-10 p-5 bg-white border-l-4 border-green-500 rounded-r-xl">
+              <p className="text-gray-700 text-sm">
+                <span className="font-bold text-green-700">Ne várjon!</span> A halogatás csak növeli a felújítási költségeket. Kérjen ingyenes felmérést most!
+              </p>
+            </div>
           </SectionReveal>
 
-          {/* Right side - Form */}
+          {/* Right side - Questionnaire */}
           <SectionReveal delay={0.2}>
-            <div className="quote-form-container">
-              <form onSubmit={handleSubmit} className="space-y-5" data-testid="quote-form">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-sm font-semibold text-green-800 mb-2">Név *</label>
-                    <Input
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Teljes név"
-                      required
-                      className="input-light"
-                      data-testid="quote-form-name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-green-800 mb-2">Telefon *</label>
-                    <Input
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+36 XX XXX XXXX"
-                      required
-                      className="input-light"
-                      data-testid="quote-form-phone"
-                    />
-                  </div>
-                </div>
+            <div className="quote-form-container" data-testid="questionnaire-container">
+              {/* Step indicator */}
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs text-gray-500 uppercase tracking-widest font-semibold">
+                  {step}. lépés / {totalSteps}
+                </span>
+                <span className="text-sm font-semibold text-green-600">{stepLabels[step - 1]}</span>
+              </div>
+              {/* Progress bar */}
+              <div className="h-1 bg-green-100 rounded-full mb-8">
+                <motion.div
+                  className="h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.4 }}
+                />
+              </div>
 
-                <div>
-                  <label className="block text-sm font-semibold text-green-800 mb-2">Email *</label>
-                  <Input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="pelda@email.hu"
-                    required
-                    className="input-light"
-                    data-testid="quote-form-email"
-                  />
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-sm font-semibold text-green-800 mb-2">Szolgáltatás *</label>
-                    <Select 
-                      value={formData.service_type} 
-                      onValueChange={(value) => handleSelectChange("service_type", value)}
-                    >
-                      <SelectTrigger className="input-light" data-testid="quote-form-service">
-                        <SelectValue placeholder="Válasszon" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="new-build">Kulcsrakész házépítés</SelectItem>
-                        <SelectItem value="renovation">Felújítás</SelectItem>
-                        <SelectItem value="roofing">Tetőfelújítás</SelectItem>
-                        <SelectItem value="extension">Bővítés</SelectItem>
-                        <SelectItem value="interior">Belsőépítészet</SelectItem>
-                        <SelectItem value="other">Egyéb</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-green-800 mb-2">Méret (m²)</label>
-                    <Select 
-                      value={formData.size} 
-                      onValueChange={(value) => handleSelectChange("size", value)}
-                    >
-                      <SelectTrigger className="input-light" data-testid="quote-form-size">
-                        <SelectValue placeholder="Válasszon" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="50">~50 m²</SelectItem>
-                        <SelectItem value="80">~80 m²</SelectItem>
-                        <SelectItem value="100">~100 m²</SelectItem>
-                        <SelectItem value="150">~150 m²</SelectItem>
-                        <SelectItem value="200">~200 m²</SelectItem>
-                        <SelectItem value="250">250+ m²</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-green-800 mb-2">Helyszín *</label>
-                  <Input
-                    name="location"
-                    value={formData.location}
-                    onChange={handleChange}
-                    placeholder="Város, irányítószám"
-                    required
-                    className="input-light"
-                    data-testid="quote-form-location"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-green-800 mb-2">Projekt leírása *</label>
-                  <Textarea
-                    name="project_description"
-                    value={formData.project_description}
-                    onChange={handleChange}
-                    placeholder="Írja le röviden, milyen munkát szeretne..."
-                    required
-                    rows={4}
-                    className="input-light resize-none"
-                    data-testid="quote-form-description"
-                  />
-                </div>
-
-                <Button 
-                  type="submit" 
-                  className="btn-green w-full text-base"
-                  disabled={loading}
-                  data-testid="quote-form-submit"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -30 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  {loading ? "Küldés..." : "Ajánlatot kérek"}
-                  {!loading && <ArrowRight weight="bold" className="ml-2" size={20} />}
-                </Button>
+                  {/* Step 1: Services */}
+                  {step === 1 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Miben tudunk segíteni?
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Válasszon egyet vagy többet</p>
+                      <div className="grid grid-cols-2 gap-3 mb-6">
+                        {serviceOptions.map((svc) => (
+                          <button
+                            key={svc.id}
+                            type="button"
+                            onClick={() => toggleService(svc.id)}
+                            className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all duration-200 ${
+                              formData.services.includes(svc.id)
+                                ? "border-green-500 bg-green-50 text-green-800"
+                                : "border-green-100 bg-white text-gray-700 hover:border-green-300"
+                            }`}
+                            data-testid={`service-option-${svc.id}`}
+                          >
+                            <span className={formData.services.includes(svc.id) ? "text-green-600" : "text-gray-400"}>{svc.icon}</span>
+                            <span className="font-medium text-sm">{svc.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                      <div>
+                        <label className="flex items-center gap-2 text-xs text-gray-500 uppercase tracking-wider font-semibold mb-2">
+                          <ChatCircleDots size={16} /> Egyedi igény
+                        </label>
+                        <Input
+                          value={formData.custom_service}
+                          onChange={(e) => setFormData({ ...formData, custom_service: e.target.value })}
+                          placeholder="Pl.: Medence építés, kerítés..."
+                          className="input-light"
+                          data-testid="questionnaire-custom-service"
+                        />
+                      </div>
+                    </div>
+                  )}
 
-                <p className="text-xs text-gray-500 text-center">
-                  Az ajánlatkérés díjmentes és kötelezettségmentes.
-                </p>
-              </form>
+                  {/* Step 2: Area Size */}
+                  {step === 2 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Mekkora a terület?
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Becsült alapterület</p>
+                      <div className="space-y-3">
+                        {areaSizeOptions.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, area_size: opt.id })}
+                            className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all duration-200 ${
+                              formData.area_size === opt.id
+                                ? "border-green-500 bg-green-50 text-green-800"
+                                : "border-green-100 bg-white text-gray-700 hover:border-green-300"
+                            }`}
+                            data-testid={`area-option-${opt.id}`}
+                          >
+                            <Ruler size={20} className={formData.area_size === opt.id ? "text-green-600" : "text-gray-400"} />
+                            <span className="font-medium">{opt.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 3: Property Type */}
+                  {step === 3 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Milyen típusú az ingatlan?
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Válasszon egyet</p>
+                      <div className="grid grid-cols-2 gap-3">
+                        {propertyOptions.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, property_type: opt.id })}
+                            className={`flex items-center gap-3 p-5 rounded-xl border-2 text-left transition-all duration-200 ${
+                              formData.property_type === opt.id
+                                ? "border-green-500 bg-green-50 text-green-800"
+                                : "border-green-100 bg-white text-gray-700 hover:border-green-300"
+                            }`}
+                            data-testid={`property-option-${opt.id}`}
+                          >
+                            <span className={formData.property_type === opt.id ? "text-green-600" : "text-gray-400"}>{opt.icon}</span>
+                            <span className="font-medium text-sm">{opt.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 4: Timeline */}
+                  {step === 4 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Mikor szeretné elkezdeni?
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Tervezett indulás</p>
+                      <div className="space-y-3">
+                        {timelineOptions.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, timeline: opt.id })}
+                            className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all duration-200 ${
+                              formData.timeline === opt.id
+                                ? "border-green-500 bg-green-50 text-green-800"
+                                : "border-green-100 bg-white text-gray-700 hover:border-green-300"
+                            }`}
+                            data-testid={`timeline-option-${opt.id}`}
+                          >
+                            <Clock size={20} className={formData.timeline === opt.id ? "text-green-600" : "text-gray-400"} />
+                            <span className="font-medium">{opt.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 5: Details */}
+                  {step === 5 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Részletek
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Minden információ segít a pontosabb ajánlatban</p>
+                      <div className="space-y-5">
+                        <div>
+                          <label className="block text-sm font-semibold text-green-800 mb-2">Helyszín</label>
+                          <Input
+                            value={formData.location}
+                            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                            placeholder="Város, irányítószám"
+                            className="input-light"
+                            data-testid="questionnaire-location"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-green-800 mb-2">Projekt leírása</label>
+                          <Textarea
+                            value={formData.project_description}
+                            onChange={(e) => setFormData({ ...formData, project_description: e.target.value })}
+                            placeholder="Írja le röviden, milyen munkát szeretne..."
+                            rows={4}
+                            className="input-light resize-none"
+                            data-testid="questionnaire-description"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 6: Contact */}
+                  {step === 6 && (
+                    <div>
+                      <h3 className="text-xl font-bold text-green-900 mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                        Elérhetőségei
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-6">Hogy visszahívhassuk</p>
+                      <div className="space-y-5">
+                        <div>
+                          <label className="block text-sm font-semibold text-green-800 mb-2">Név *</label>
+                          <Input
+                            value={formData.name}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                            placeholder="Teljes név"
+                            required
+                            className="input-light"
+                            data-testid="questionnaire-name"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-green-800 mb-2">Telefonszám *</label>
+                          <Input
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            placeholder="+36 XX XXX XXXX"
+                            required
+                            className="input-light"
+                            data-testid="questionnaire-phone"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-semibold text-green-800 mb-2">Email</label>
+                          <Input
+                            type="email"
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            placeholder="pelda@email.hu"
+                            className="input-light"
+                            data-testid="questionnaire-email"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Navigation buttons */}
+              <div className="flex items-center justify-between mt-8 pt-6 border-t border-green-100">
+                <button
+                  type="button"
+                  onClick={() => setStep(Math.max(1, step - 1))}
+                  className={`flex items-center gap-2 px-5 py-3 rounded-xl border-2 border-green-200 text-green-700 font-semibold text-sm transition-all hover:border-green-400 ${
+                    step === 1 ? "opacity-40 pointer-events-none" : ""
+                  }`}
+                  data-testid="questionnaire-prev"
+                >
+                  <CaretRight size={16} weight="bold" className="rotate-180" /> Vissza
+                </button>
+
+                {step < totalSteps ? (
+                  <button
+                    type="button"
+                    onClick={() => canProceed() && setStep(step + 1)}
+                    className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all ${
+                      canProceed()
+                        ? "bg-green-600 text-white hover:bg-green-700 shadow-lg shadow-green-200"
+                        : "bg-green-100 text-green-400 cursor-not-allowed"
+                    }`}
+                    data-testid="questionnaire-next"
+                  >
+                    Következő <CaretRight size={16} weight="bold" />
+                  </button>
+                ) : (
+                  <Button
+                    onClick={handleSubmit}
+                    disabled={loading || !canProceed()}
+                    className="btn-green px-8"
+                    data-testid="questionnaire-submit"
+                  >
+                    {loading ? "Küldés..." : "Igényfelmérés küldése"}
+                    {!loading && <ArrowRight weight="bold" className="ml-2" size={18} />}
+                  </Button>
+                )}
+              </div>
+
+              <p className="text-xs text-gray-400 text-center mt-4">
+                Az ajánlatkérés díjmentes és kötelezettségmentes.
+              </p>
             </div>
           </SectionReveal>
         </div>

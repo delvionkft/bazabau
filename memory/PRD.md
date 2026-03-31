@@ -46,6 +46,15 @@ Premium, high-conversion landing page for "Báza-Bau Kft." general contractor co
 - [x] Footer hover animation strip
 - [x] Document title "Báza-Bau Kft." and custom favicon (Feb 2026)
 - [x] Header nav link hover animations with underline + scale (Feb 2026)
+- [x] 6-step questionnaire (igényfelmérő) replacing old form (Feb 2026)
+  - Step 1: Service selection (multi-select + custom)
+  - Step 2: Area size
+  - Step 3: Property type
+  - Step 4: Timeline/urgency
+  - Step 5: Location + description
+  - Step 6: Contact details (name, phone, email)
+  - Animated transitions, progress bar, validation per step
+  - Backend updated to accept new schema (services[], custom_service, property_type, area_size, timeline)
 
 ## Backlog
 - P1: Replace placeholder text with real contact details (phone, email)

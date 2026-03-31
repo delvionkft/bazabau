@@ -32,11 +32,13 @@ class QuoteRequest(BaseModel):
     name: str
     email: str
     phone: str
-    service_type: str
-    project_description: str
-    location: str
-    budget_range: Optional[str] = None
+    services: List[str] = []
+    custom_service: Optional[str] = None
+    property_type: Optional[str] = None
+    area_size: Optional[str] = None
     timeline: Optional[str] = None
+    location: Optional[str] = None
+    project_description: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     status: str = "new"
 
@@ -44,11 +46,13 @@ class QuoteRequestCreate(BaseModel):
     name: str
     email: str
     phone: str
-    service_type: str
-    project_description: str
-    location: str
-    budget_range: Optional[str] = None
+    services: List[str] = []
+    custom_service: Optional[str] = None
+    property_type: Optional[str] = None
+    area_size: Optional[str] = None
     timeline: Optional[str] = None
+    location: Optional[str] = None
+    project_description: Optional[str] = None
 
 class ContactMessage(BaseModel):
     model_config = ConfigDict(extra="ignore")
