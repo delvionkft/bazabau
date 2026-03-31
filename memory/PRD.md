@@ -1,7 +1,7 @@
 # Báza-Bau Kft. Landing Page - PRD
 
 ## Original Problem Statement
-Premium, high-conversion landing page for "Báza-Bau Kft." general contractor company. Green/white eco-friendly theme, smart interactive features, generating quote requests.
+Premium, high-conversion landing page for "Báza-Bau Kft." general contractor company. Blue/teal theme matching the BB logo, professional construction focus, generating quote requests via 6-step questionnaire.
 
 ## User Personas
 - Potential customers looking for renovation, construction, roofing services
@@ -54,7 +54,11 @@ Premium, high-conversion landing page for "Báza-Bau Kft." general contractor co
   - Step 5: Location + description
   - Step 6: Contact details (name, phone, email)
   - Animated transitions, progress bar, validation per step
-  - Backend updated to accept new schema (services[], custom_service, property_type, area_size, timeline)
+- [x] Color scheme change: green/eco → blue/teal professional theme (Feb 2026)
+  - New BB logo integrated (header + footer + favicon)
+  - All CSS & Tailwind colors changed: green→cyan, emerald→sky
+  - Eco/environmental references removed from all text and badges
+  - Service labels updated: "Energiahatékony" → "Szigetelés & Energetika"
 
 ## Backlog
 - P1: Replace placeholder text with real contact details (phone, email)
