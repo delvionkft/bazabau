@@ -1807,7 +1807,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-12 md:mb-16">
           <div className="lg:col-span-2">
             <div className="inline-block mb-6">
-              <img src={IMAGES.logo} alt="Báza-Bau Kft." className="h-12 md:h-16" style={{ mixBlendMode: 'multiply' }} />
+              <img src="/logo-dark.png" alt="Báza-Bau Kft." className="h-12 md:h-16" />
             </div>
             <p className="text-cyan-200 max-w-md leading-relaxed mb-6 text-sm md:text-base">
               Prémium minőségű generálkivitelezés kedvező áron, egész Magyarországon. 
