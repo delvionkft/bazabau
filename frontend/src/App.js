@@ -1349,11 +1349,9 @@ const QuoteFormSection = () => {
   ];
 
   const areaSizeOptions = [
-    { id: "small", label: "50 m² alatt" },
-    { id: "medium", label: "50 – 100 m²" },
-    { id: "large", label: "100 – 200 m²" },
-    { id: "xlarge", label: "200 m² felett" },
-    { id: "unknown", label: "Nem tudom még" },
+    { id: "small", label: "Kis munka (kb. 10–30 m²)" },
+    { id: "medium", label: "Közepes (30–80 m²)" },
+    { id: "large", label: "Nagy (80 m² felett)" },
   ];
 
   const propertyOptions = [
@@ -1364,10 +1362,9 @@ const QuoteFormSection = () => {
   ];
 
   const timelineOptions = [
-    { id: "urgent", label: "Sürgős (1-2 héten belül)" },
-    { id: "1-3-month", label: "1-3 hónapon belül" },
-    { id: "3-6-month", label: "3-6 hónapon belül" },
-    { id: "flexible", label: "Rugalmas, nem sürgős" },
+    { id: "urgent", label: "Azonnal, vagy 1-2 héten belül" },
+    { id: "2-4-weeks", label: "2-4 héten belül" },
+    { id: "1-2-month", label: "1-2 hónapon belül" },
   ];
 
   const stepLabels = ["Szolgáltatás", "Terület", "Ingatlan", "Időzítés", "Részletek", "Elérhetőség"];
