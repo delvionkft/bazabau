@@ -1328,7 +1328,9 @@ const QuoteFormSection = () => {
     area_size: "",
     property_type: "",
     timeline: "",
-    location: "",
+    city: "",
+    zip_code: "",
+    address: "",
     project_description: "",
     name: "",
     phone: "",
@@ -1380,7 +1382,7 @@ const QuoteFormSection = () => {
       case 2: return formData.area_size !== "";
       case 3: return formData.property_type !== "";
       case 4: return formData.timeline !== "";
-      case 5: return formData.project_description.trim() !== "";
+      case 5: return formData.project_description.trim() !== "" && formData.city.trim() !== "";
       case 6: return formData.name.trim() !== "" && formData.phone.trim() !== "";
       default: return false;
     }
@@ -1410,7 +1412,9 @@ const QuoteFormSection = () => {
         area_size: areaLabels[formData.area_size] || formData.area_size || "Nem adta meg",
         property_type: propertyLabels[formData.property_type] || formData.property_type || "Nem adta meg",
         timeline: timelineLabels[formData.timeline] || formData.timeline || "Nem adta meg",
-        location: formData.location || "Nem adta meg",
+        city: formData.city || "Nem adta meg",
+        zip_code: formData.zip_code || "Nem adta meg",
+        address: formData.address || "Nem adta meg",
         project_description: formData.project_description || "Nem adta meg",
       };
 
@@ -1449,7 +1453,7 @@ const QuoteFormSection = () => {
             </p>
             <Button
               className="btn-green"
-              onClick={() => { setSubmitted(false); setStep(1); setFormData({ services: [], custom_service: "", area_size: "", property_type: "", timeline: "", location: "", project_description: "", name: "", phone: "", email: "" }); }}
+              onClick={() => { setSubmitted(false); setStep(1); setFormData({ services: [], custom_service: "", area_size: "", property_type: "", timeline: "", city: "", zip_code: "", address: "", project_description: "", name: "", phone: "", email: "" }); }}
               data-testid="questionnaire-new"
             >
               Új igényfelmérés
@@ -1675,14 +1679,36 @@ const QuoteFormSection = () => {
                       </h3>
                       <p className="text-gray-500 text-sm mb-6">Minden információ segít a pontosabb ajánlatban</p>
                       <div className="space-y-5">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-semibold text-cyan-800 mb-2">Város *</label>
+                            <Input
+                              value={formData.city}
+                              onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                              placeholder="Pl.: Budapest"
+                              className="input-light"
+                              data-testid="questionnaire-city"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-semibold text-cyan-800 mb-2">Irányítószám</label>
+                            <Input
+                              value={formData.zip_code}
+                              onChange={(e) => setFormData({ ...formData, zip_code: e.target.value })}
+                              placeholder="Pl.: 1111"
+                              className="input-light"
+                              data-testid="questionnaire-zipcode"
+                            />
+                          </div>
+                        </div>
                         <div>
-                          <label className="block text-sm font-semibold text-cyan-800 mb-2">Helyszín</label>
+                          <label className="block text-sm font-semibold text-cyan-800 mb-2">Cím (utca, házszám)</label>
                           <Input
-                            value={formData.location}
-                            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                            placeholder="Város, irányítószám"
+                            value={formData.address}
+                            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                            placeholder="Pl.: Kossuth Lajos utca 12."
                             className="input-light"
-                            data-testid="questionnaire-location"
+                            data-testid="questionnaire-address"
                           />
                         </div>
                         <div>

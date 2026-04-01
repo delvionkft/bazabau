@@ -37,7 +37,9 @@ class QuoteRequest(BaseModel):
     property_type: Optional[str] = None
     area_size: Optional[str] = None
     timeline: Optional[str] = None
-    location: Optional[str] = None
+    city: Optional[str] = None
+    zip_code: Optional[str] = None
+    address: Optional[str] = None
     project_description: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     status: str = "new"
@@ -51,7 +53,9 @@ class QuoteRequestCreate(BaseModel):
     property_type: Optional[str] = None
     area_size: Optional[str] = None
     timeline: Optional[str] = None
-    location: Optional[str] = None
+    city: Optional[str] = None
+    zip_code: Optional[str] = None
+    address: Optional[str] = None
     project_description: Optional[str] = None
 
 class ContactMessage(BaseModel):
