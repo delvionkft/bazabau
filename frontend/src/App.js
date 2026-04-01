@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
+import emailjs from "@emailjs/browser";
 import { Toaster, toast } from "sonner";
 import { motion, useScroll, useTransform, useInView, useSpring, AnimatePresence } from "framer-motion";
 import { 
@@ -1385,10 +1386,38 @@ const QuoteFormSection = () => {
     }
   };
 
+  const serviceLabels = {
+    hazepites: "Kulcsrakész Házépítés",
+    felujitas: "Felújítás & Átalakítás",
+    tetofelujitas: "Tetőfelújítás",
+    bovites: "Bővítés & Hozzáépítés",
+    belsoepiteszet: "Belsőépítészet",
+    energia: "Szigetelés & Energetika",
+  };
+  const areaLabels = { small: "Kis munka (10–30 m²)", medium: "Közepes (30–80 m²)", large: "Nagy (80 m² felett)" };
+  const propertyLabels = { "csaladi-haz": "Családi ház", lakas: "Társasházi lakás", uzleti: "Üzleti / ipari ingatlan", egyeb: "Egyéb" };
+  const timelineLabels = { urgent: "Azonnal, vagy 1-2 héten belül", "2-4-weeks": "2-4 héten belül", "1-2-month": "1-2 hónapon belül" };
+
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      await axios.post(`${API}/quote-request`, formData);
+      const emailData = {
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email || "Nem adott meg",
+        services: formData.services.map(s => serviceLabels[s] || s).join(", ") || "Nincs kiválasztva",
+        custom_service: formData.custom_service || "Nincs",
+        area_size: areaLabels[formData.area_size] || formData.area_size || "Nem adta meg",
+        property_type: propertyLabels[formData.property_type] || formData.property_type || "Nem adta meg",
+        timeline: timelineLabels[formData.timeline] || formData.timeline || "Nem adta meg",
+        location: formData.location || "Nem adta meg",
+        project_description: formData.project_description || "Nem adta meg",
+      };
+
+      await Promise.all([
+        axios.post(`${API}/quote-request`, formData),
+        emailjs.send("service_bizxbg7", "template_cuitdq6", emailData, "E5WkhnwYpbX3acuqz"),
+      ]);
       setSubmitted(true);
       toast.success("Köszönjük! Hamarosan felvesszük Önnel a kapcsolatot!");
     } catch (error) {
