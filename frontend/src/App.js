@@ -1565,7 +1565,7 @@ const QuoteFormSection = () => {
                         Miben tudunk segíteni?
                       </h3>
                       <p className="text-gray-500 text-sm mb-6">Válasszon egyet vagy többet</p>
-                      <div className="grid grid-cols-2 gap-3 mb-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                         {serviceOptions.map((svc) => (
                           <button
                             key={svc.id}
@@ -1633,7 +1633,7 @@ const QuoteFormSection = () => {
                         Milyen típusú az ingatlan?
                       </h3>
                       <p className="text-gray-500 text-sm mb-6">Válasszon egyet</p>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {propertyOptions.map((opt) => (
                           <button
                             key={opt.id}
