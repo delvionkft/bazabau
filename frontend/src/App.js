@@ -682,10 +682,10 @@ const ServicesSection = () => {
         </SectionReveal>
 
         {/* Bento Grid Layout */}
-        <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid lg:grid-cols-3 gap-4 md:gap-6" style={{ minWidth: 0 }}>
           {/* Left Column - Service List - horizontal scroll on mobile */}
-          <div className="lg:col-span-1 order-2 lg:order-1">
-            <div className="flex lg:flex-col gap-2 md:gap-3 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 scrollbar-hide">
+          <div className="lg:col-span-1 order-2 lg:order-1 min-w-0 overflow-hidden">
+            <div className="flex lg:flex-col gap-2 md:gap-3 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 scrollbar-hide">
               {services.map((service, index) => (
                 <motion.button
                   key={index}
@@ -722,7 +722,7 @@ const ServicesSection = () => {
           </div>
 
           {/* Right Column - Active Service Detail */}
-          <div className="lg:col-span-2 order-1 lg:order-2">
+          <div className="lg:col-span-2 order-1 lg:order-2 min-w-0 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService}
@@ -730,7 +730,7 @@ const ServicesSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
-                className="bg-white rounded-2xl md:rounded-3xl border border-cyan-100 overflow-hidden shadow-xl h-full"
+                className="bg-white rounded-2xl md:rounded-3xl border border-cyan-100 overflow-hidden shadow-xl"
               >
                 {/* Image */}
                 <div className="relative h-48 md:h-64 overflow-hidden">
@@ -761,20 +761,20 @@ const ServicesSection = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 md:p-8">
-                  <p className="text-gray-600 text-base leading-relaxed mb-6">
+                <div className="p-5 md:p-8">
+                  <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6 line-clamp-3 md:line-clamp-none">
                     {services[activeService].description}
                   </p>
 
                   {/* Features */}
-                  <div className="flex flex-wrap gap-3 mb-6">
+                  <div className="flex flex-wrap gap-2 md:gap-3 mb-6">
                     {services[activeService].features.map((feature, idx) => (
                       <motion.span
                         key={idx}
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="flex items-center gap-2 bg-cyan-50 text-cyan-700 px-4 py-2 rounded-full text-sm font-medium"
+                        className="flex items-center gap-1.5 md:gap-2 bg-cyan-50 text-cyan-700 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium"
                       >
                         <CheckCircle size={16} weight="fill" />
                         {feature}
@@ -1230,22 +1230,33 @@ const ProcessSection = () => {
           </div>
         </SectionReveal>
 
-        <div className="flex flex-col md:flex-row justify-between relative">
+        <div className="flex flex-col md:flex-row justify-between relative gap-2 md:gap-0">
           {/* Timeline line for desktop */}
           <div className="hidden md:block absolute top-7 left-[10%] right-[10%] h-[3px] bg-gradient-to-r from-cyan-400 via-cyan-500/50 to-cyan-300/20" />
           
+          {/* Vertical line for mobile */}
+          <div className="md:hidden absolute top-0 bottom-0 left-7 w-[3px] bg-gradient-to-b from-cyan-400 via-cyan-500/50 to-cyan-300/20" />
+          
           {steps.map((step, index) => (
-            <SectionReveal key={index} delay={index * 0.1}>
-              <div className="text-center mb-8 md:mb-0 relative" data-testid={`process-step-${index}`}>
-                <div className="process-dot">
-                  {step.num}
-                </div>
-                <h3 className="text-lg font-bold mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="flex md:flex-col items-center md:text-center gap-5 md:gap-0 py-3 md:py-0 md:mb-0 relative"
+              data-testid={`process-step-${index}`}
+            >
+              <div className="process-dot flex-shrink-0 relative z-10">
+                {step.num}
+              </div>
+              <div>
+                <h3 className="text-lg font-bold mb-1 md:mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   {step.title}
                 </h3>
-                <p className="text-cyan-200 text-sm max-w-[150px] mx-auto">{step.desc}</p>
+                <p className="text-cyan-200 text-sm md:max-w-[150px] md:mx-auto">{step.desc}</p>
               </div>
-            </SectionReveal>
+            </motion.div>
           ))}
         </div>
       </div>
