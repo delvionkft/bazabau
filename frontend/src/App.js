@@ -51,10 +51,10 @@ const IMAGES = {
   logo: "https://customer-assets.emergentagent.com/job_b7691767-1bf0-4313-b47a-ea28c42479d8/artifacts/79cyln4d_Alpinista%20%20m%C3%A1solata%20%2816%29.png",
   logoLight: "https://customer-assets.emergentagent.com/job_b7691767-1bf0-4313-b47a-ea28c42479d8/artifacts/79cyln4d_Alpinista%20%20m%C3%A1solata%20%2816%29.png",
   hero: "https://images.unsplash.com/photo-1630705683475-c645b897ef22?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio1: "https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio2: "https://images.unsplash.com/photo-1772567733000-5d5acb9ef4f9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio3: "https://images.unsplash.com/photo-1763665814538-8ba04597286c?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio4: "https://images.unsplash.com/photo-1599566224490-bb402a0b29e9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85"
+  portfolio1: "https://images.unsplash.com/photo-1766021736631-d2f15082aa59?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio2: "https://images.unsplash.com/photo-1770816307742-5e6d3d778838?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio3: "https://images.unsplash.com/photo-1772298783095-be38fa901232?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
+  portfolio4: "https://images.unsplash.com/photo-1762506938771-8045d0642c54?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85"
 };
 
 // Animated Counter Component
@@ -818,63 +818,63 @@ const USPSection = () => {
 
   const usps = [
     { 
-      icon: <Shield size={32} weight="duotone" />, 
-      title: "5 Év Garancia", 
-      desc: "Valódi fedezet, nem apróbetűs ígéret",
-      details: "Teljes körű jótállás minden munkánkra. Ha bármi probléma merül fel, ingyen javítjuk - ez nem ígéret, hanem szerződésben rögzített kötelezettség.",
-      stat: "100%",
-      statLabel: "Garanciális javítás",
-      savings: { amount: "500.000+ Ft", desc: "Megtakarítás utólagos javításokon" },
+      icon: <Clock size={32} weight="duotone" />, 
+      title: "Kötbéres Határidő", 
+      desc: "Ha csúszunk, mi fizetünk — szerződésben",
+      details: "Minden nap késésért napi kötbért vállalunk szerződésben. Egy vállalkozás nem engedheti meg, hogy a kivitelezés heteket csússzon — nálunk nem fog.",
+      stat: "98%",
+      statLabel: "Határidőre kész",
+      savings: { amount: "0 nap", desc: "Csúszás miatti bevételkiesés" },
       color: "from-sky-500 to-cyan-600"
     },
     { 
-      icon: <Users size={32} weight="duotone" />, 
-      title: "Saját Csapat", 
-      desc: "Állandó szakemberek, nem random alvállalkozók",
-      details: "32 főből álló saját csapatunk van. Minden szakember nálunk van alkalmazva — egy projektvezetőt kap, aki válaszol a kérdéseire.",
-      stat: "32",
-      statLabel: "Saját szakember",
-      savings: { amount: "Gyorsabb", desc: "30%-kal rövidebb kivitelezési idő" },
+      icon: <Shield size={32} weight="duotone" />, 
+      title: "Üzemmenet Melletti Kivitelezés", 
+      desc: "Dolgozunk, miközben Ön is dolgozik",
+      details: "Irodafelújítás, boltátalakítás? Úgy szervezzük a munkát, hogy az Ön üzletmenete zavartalanul folytatódhasson. Szakaszolás, hétvégi munka, zajcsökkentés — megoldjuk.",
+      stat: "0%",
+      statLabel: "Üzemszünet",
+      savings: { amount: "Folyamatos", desc: "Bevétel a felújítás alatt is" },
       color: "from-cyan-500 to-sky-600"
     },
     { 
-      icon: <Clock size={32} weight="duotone" />, 
-      title: "Kötbéres Határidő", 
-      desc: "Ha késünk, mi fizetünk - szerződésben",
-      details: "Minden nap késésért napi kötbért fizetünk. Ez motivál minket, hogy időben végezzünk - és Önnek garanciát ad.",
-      stat: "98%",
-      statLabel: "Időre kész projekt",
-      savings: { amount: "0 Ft", desc: "Extra albérleti költség csúszás miatt" },
-      color: "from-teal-500 to-cyan-600"
-    },
-    { 
       icon: <FileText size={32} weight="duotone" />, 
-      title: "Tételes Árajánlat", 
-      desc: "Minden sor, minden anyag - átláthatóan",
-      details: "Részletes, tételes árajánlatot kap, ahol minden munkafolyamat és anyag külön szerepel. Nincs 'egyéb költség' meglepetés.",
+      title: "Fix Áras Szerződés", 
+      desc: "Amiben megegyeztünk, annyi — rejtett költségek nélkül",
+      details: "Részletes, tételes árajánlat, fix végösszeg. Nincs 'előre nem látható költség' meglepetés. Tervezhető büdzsé, átlátható számlázás — ahogy egy cégnek kell.",
       stat: "0 Ft",
       statLabel: "Rejtett költség",
       savings: { amount: "10-15%", desc: "Megspórolt utólagos felár" },
-      color: "from-cyan-600 to-teal-500"
+      color: "from-teal-500 to-cyan-600"
     },
     { 
       icon: <Ruler size={32} weight="duotone" />, 
-      title: "Minőségi Anyagok", 
-      desc: "Csak ellenőrzött, tartós építőanyagok",
-      details: "Kizárólag minősített anyagokat használunk megbízható beszállítóktól. A tartósság és az ár-érték arány a prioritásunk.",
+      title: "Komplex Engedélyeztetés", 
+      desc: "Intézzük az összes papírmunkát Ön helyett",
+      details: "Építési engedély, tűzvédelmi terv, statika, hatósági egyeztetés — mindet mi intézzük. Ön csak a kulcsot veszi át a kész létesítménynél.",
       stat: "100%",
-      statLabel: "Minősített anyag",
-      savings: { amount: "Hosszú élettartam", desc: "Kevesebb javítás, kevesebb költség" },
+      statLabel: "Ügyintézés",
+      savings: { amount: "Hónapok", desc: "Megspórolt ügyintézési idő" },
+      color: "from-cyan-600 to-teal-500"
+    },
+    { 
+      icon: <Users size={32} weight="duotone" />, 
+      title: "Dedikált Projektmenedzser", 
+      desc: "Egy ember, aki mindenre válaszol",
+      details: "Minden projekthez saját projektmenedzsert rendelünk, aki az Ön egyetlen kapcsolattartója. Nem kell 5 alvállalkozót hívogatnia — egy telefonhívás, és minden megoldódik.",
+      stat: "1",
+      statLabel: "Kapcsolattartó",
+      savings: { amount: "Egyszerűbb", desc: "Kommunikáció, kevesebb stressz" },
       color: "from-sky-600 to-cyan-500"
     },
     { 
       icon: <Camera size={32} weight="duotone" />, 
-      title: "Heti Fotóriport", 
-      desc: "Lássa az előrehaladást valós időben",
-      details: "Minden héten részletes képes beszámolót kap emailben. Bárhol is legyen, mindig látja, hol tart a projektje.",
+      title: "Heti Fotós Riport", 
+      desc: "Kövesse a projektet anélkül, hogy kilépne az irodájából",
+      details: "Minden héten részletes képes beszámolót kap e-mailben. Akár az irodájából, akár külföldről is nyomon követheti, hol tart a kivitelezés.",
       stat: "52",
       statLabel: "Riport évente",
-      savings: { amount: "Nyugalom", desc: "Teljes átláthatóság és kontroll" },
+      savings: { amount: "Átláthatóság", desc: "Teljes kontroll a távolból is" },
       color: "from-cyan-500 to-sky-500"
     }
   ];

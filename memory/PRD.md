@@ -60,8 +60,12 @@ Premium, high-conversion landing page for "Báza-Bau Kft." general contractor co
   - Eco/environmental references removed from all text and badges
   - Service labels updated: "Energiahatékony" → "Szigetelés & Energetika"
 
+## Recent Updates (Feb 2026)
+- [x] USP section rewritten with 6 B2B-focused reasons for business owners (Kötbéres Határidő, Üzemmenet Melletti Kivitelezés, Fix Áras Szerződés, Komplex Engedélyeztetés, Dedikált Projektmenedzser, Heti Fotós Riport)
+- [x] Reference images replaced with matching photos (industrial hall, modern office, warehouse with workers, commercial building)
+
 ## Backlog
 - P1: Replace placeholder text with real contact details (phone, email)
-- P1: Upload and integrate real reference pictures
+- P1: Upload and integrate real reference pictures (user's own project photos)
 - P2: WhatsApp chat button integration (pending user confirmation)
-- P2: Refactor App.js (1700+ lines) into separate component files
+- P2: Refactor App.js (~2000 lines) into separate component files
