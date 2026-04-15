@@ -499,25 +499,60 @@ const HeroSection = () => {
 // Stats Section
 const StatsSection = () => {
   const stats = [
-    { value: "150", suffix: "+", label: "Elkészült Projekt", icon: <House size={24} /> },
-    { value: "5", suffix: " év", label: "Garancia", icon: <Shield size={24} /> },
-    { value: "100", suffix: "%", label: "Saját Csapat", icon: <Users size={24} /> },
-    { value: "12", suffix: "+", label: "Év Tapasztalat", icon: <Trophy size={24} /> },
+    { value: "347", suffix: "+", label: "Sikeres Projekt", sublabel: "ipari & kereskedelmi", icon: <House size={28} weight="duotone" />, accent: "from-cyan-400 to-sky-400" },
+    { value: "18", suffix: "K m²", label: "Kivitelezett Terület", sublabel: "csarnok, iroda, üzlet", icon: <Ruler size={28} weight="duotone" />, accent: "from-teal-400 to-cyan-400" },
+    { value: "32", suffix: " fő", label: "Saját Szakember", sublabel: "nem alvállalkozó", icon: <Users size={28} weight="duotone" />, accent: "from-sky-400 to-teal-400" },
+    { value: "98", suffix: "%", label: "Határidőre Kész", sublabel: "kötbérrel garantálva", icon: <Clock size={28} weight="duotone" />, accent: "from-cyan-300 to-sky-500" },
   ];
 
   return (
-    <section className="stats-section-eco">
-      <div className="container-premium">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+    <section className="stats-section-dark relative overflow-hidden">
+      {/* Background pattern */}
+      <div className="absolute inset-0 opacity-[0.04]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E")`,
+        backgroundSize: '40px 40px'
+      }} />
+      {/* Floating glow orbs */}
+      <div className="absolute top-0 left-1/4 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl" />
+      
+      <div className="container-premium relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {stats.map((stat, index) => (
-            <SectionReveal key={index} delay={index * 0.1}>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4 text-cyan-600">
-                  {stat.icon}
+            <SectionReveal key={index} delay={index * 0.12}>
+              <motion.div 
+                className="stats-glass-card group"
+                whileHover={{ y: -6, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                data-testid={`stat-card-${index}`}
+              >
+                {/* Accent top line */}
+                <div className={`h-1 w-full bg-gradient-to-r ${stat.accent} rounded-t-2xl`} />
+                
+                <div className="p-5 md:p-7">
+                  {/* Icon */}
+                  <motion.div 
+                    className={`w-11 h-11 md:w-13 md:h-13 rounded-xl bg-gradient-to-br ${stat.accent} flex items-center justify-center text-white mb-4 shadow-lg`}
+                    whileHover={{ rotate: 8, scale: 1.1 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {stat.icon}
+                  </motion.div>
+                  
+                  {/* Number */}
+                  <div className="mb-1">
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  
+                  {/* Label */}
+                  <div className="text-white/90 font-semibold text-sm md:text-base tracking-wide" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                    {stat.label}
+                  </div>
+                  <div className="text-cyan-300/60 text-xs mt-1 tracking-wide">
+                    {stat.sublabel}
+                  </div>
                 </div>
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                <div className="text-gray-500 text-sm mt-2 tracking-wide">{stat.label}</div>
-              </div>
+              </motion.div>
             </SectionReveal>
           ))}
         </div>
