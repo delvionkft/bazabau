@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import axios from "axios";
 import emailjs from "@emailjs/browser";
 import { Toaster, toast } from "sonner";
 import { motion, useScroll, useTransform, useInView, useSpring, AnimatePresence } from "framer-motion";
+import CookiePolicy from "./CookiePolicy";
+import PrivacyPolicy from "./PrivacyPolicy";
 import { 
   House, 
   Wrench, 
@@ -1970,8 +1972,8 @@ const Footer = () => {
           © 2025 Báza-Bau Kft. Minden jog fenntartva.
         </p>
         <div className="flex gap-4 md:gap-6 text-cyan-400 text-xs md:text-sm">
-          <a href="#" className="hover:text-white transition-colors">Adatvédelem</a>
-          <a href="#" className="hover:text-white transition-colors">Impresszum</a>
+          <Link to="/adatvedelem" className="hover:text-white transition-colors" data-testid="footer-privacy-link">Adatvédelem</Link>
+          <Link to="/cookie-szabalyzat" className="hover:text-white transition-colors" data-testid="footer-cookie-link">Cookie szabályzat</Link>
           <a href="#" className="hover:text-white transition-colors">ÁSZF</a>
         </div>
       </div>
@@ -2023,6 +2025,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/adatvedelem" element={<PrivacyPolicy />} />
+          <Route path="/cookie-szabalyzat" element={<CookiePolicy />} />
         </Routes>
       </BrowserRouter>
     </div>

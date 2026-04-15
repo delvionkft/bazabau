@@ -458,3 +458,134 @@ h1, h2, h3, h4, h5, h6 {
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+
+
+/* Policy Pages */
+.prose-policy {
+  color: #1e3a4a;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.prose-policy h2 {
+  font-family: 'Outfit', sans-serif;
+  @apply text-xl md:text-2xl font-bold text-cyan-900 mt-10 mb-4 pb-3 border-b border-cyan-100;
+}
+
+.prose-policy h3 {
+  font-family: 'Outfit', sans-serif;
+  @apply text-lg font-semibold text-cyan-800 mt-8 mb-3;
+}
+
+.prose-policy p {
+  @apply mb-4 text-gray-700 leading-relaxed;
+}
+
+.prose-policy ul, .prose-policy ol {
+  @apply mb-6 pl-6 space-y-2 text-gray-700;
+}
+
+.prose-policy ul {
+  list-style-type: disc;
+}
+
+.prose-policy ol {
+  list-style-type: decimal;
+}
+
+.prose-policy a {
+  @apply text-cyan-600 underline underline-offset-2 hover:text-cyan-800 transition-colors;
+}
+
+.policy-toc {
+  @apply bg-cyan-50/60 border border-cyan-100 rounded-2xl p-6 md:p-8 mb-10;
+}
+
+.policy-toc h3 {
+  @apply text-lg font-bold text-cyan-900 mb-4 mt-0 border-none pb-0;
+}
+
+.policy-toc ol {
+  @apply space-y-1 pl-5;
+  list-style-type: decimal;
+}
+
+.policy-toc a {
+  @apply text-cyan-700 no-underline hover:underline text-sm;
+}
+
+.policy-info-card {
+  @apply bg-white border border-cyan-100 rounded-xl p-5 md:p-6 mb-6 space-y-3 shadow-sm;
+}
+
+.policy-info-row {
+  @apply flex flex-col sm:flex-row sm:gap-4 text-sm;
+}
+
+.policy-info-row span {
+  @apply text-gray-500 min-w-[140px] shrink-0;
+}
+
+.policy-info-row strong {
+  @apply text-cyan-900;
+}
+
+.policy-links-grid {
+  @apply grid sm:grid-cols-2 gap-3 mb-6;
+}
+
+.policy-link-item {
+  @apply bg-white border border-cyan-50 rounded-xl p-4 flex flex-col gap-1;
+}
+
+.policy-link-item strong {
+  @apply text-cyan-900 text-sm;
+}
+
+.policy-link-item a {
+  @apply text-xs text-cyan-600;
+}
+
+.policy-definitions {
+  @apply space-y-4 mb-6;
+}
+
+.policy-def {
+  @apply bg-white border border-cyan-50 rounded-xl p-4 text-sm text-gray-700;
+}
+
+.policy-def strong {
+  @apply text-cyan-900;
+}
+
+.policy-table-wrapper {
+  @apply overflow-x-auto mb-6;
+}
+
+.policy-table-wrapper table {
+  @apply w-full text-sm border border-cyan-100 rounded-xl overflow-hidden;
+}
+
+.policy-table-wrapper thead {
+  @apply bg-cyan-50;
+}
+
+.policy-table-wrapper th {
+  @apply text-left px-4 py-3 text-cyan-900 font-semibold text-xs uppercase tracking-wider;
+}
+
+.policy-table-wrapper td {
+  @apply px-4 py-3 border-t border-cyan-50 text-gray-700;
+}
+
+.policy-footer-note {
+  @apply bg-cyan-50/50 border-l-4 border-cyan-500 rounded-r-xl p-5 md:p-6 mt-10;
+}
+
+.policy-footer-note h3 {
+  @apply mt-0 mb-3 text-cyan-900 border-none pb-0;
+}
+
+.policy-footer-note p {
+  @apply text-gray-600;
+}
