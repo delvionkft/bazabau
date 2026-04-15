@@ -102,6 +102,20 @@ const SectionReveal = ({ children, delay = 0 }) => {
   );
 };
 
+// Scroll Progress Bar
+const ScrollProgressBar = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-teal-500 to-sky-500 origin-left z-[60]"
+      style={{ scaleX }}
+      data-testid="scroll-progress-bar"
+    />
+  );
+};
+
 // Floating Action Buttons (Smart Functions)
 const FloatingActions = () => {
   const [showCallbackForm, setShowCallbackForm] = useState(false);
@@ -1975,9 +1989,11 @@ const Footer = () => {
 const LandingPage = () => {
   return (
     <div className="min-h-screen bg-[#FAFDFB]" data-testid="landing-page">
+      <ScrollProgressBar />
       <Header />
       <HeroSection />
       <StatsSection />
+      <QuoteFormSection />
       <ProblemSolutionSection />
       <ServicesSection />
       <USPSection />
