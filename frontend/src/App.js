@@ -1498,20 +1498,21 @@ const QuoteFormSection = () => {
 
   if (submitted) {
     return (
-      <section id="ajanlatkerem" className="section-green-light">
-        <div className="container-premium">
+      <section id="ajanlatkerem" className="quote-section-highlight relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] animate-glow-drift-1" />
+        <div className="container-premium relative z-10">
           <motion.div
             className="max-w-xl mx-auto text-center py-16"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle size={48} weight="fill" className="text-cyan-600" />
+            <div className="w-20 h-20 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <CheckCircle size={48} weight="fill" className="text-cyan-300" />
             </div>
-            <h2 className="text-3xl font-bold text-cyan-900 mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <h2 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Igényfelmérés elküldve!
             </h2>
-            <p className="text-gray-600 text-lg mb-6">
+            <p className="text-cyan-100/80 text-lg mb-6">
               Köszönjük! 24 órán belül visszahívjuk, és egyeztetjük a díjmentes helyszíni felmérés időpontját.
             </p>
             <Button
@@ -1528,63 +1529,69 @@ const QuoteFormSection = () => {
   }
 
   return (
-    <section id="ajanlatkerem" className="section-green-light">
-      <div className="container-premium">
+    <section id="ajanlatkerem" className="quote-section-highlight relative overflow-hidden">
+      {/* Animated glow orbs */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] animate-glow-drift-1" />
+      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-sky-400/10 rounded-full blur-[80px] animate-glow-drift-2" />
+      <div className="absolute top-1/2 left-0 w-64 h-64 bg-teal-500/8 rounded-full blur-[60px] animate-glow-drift-3" />
+      
+      <div className="container-premium relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left side - Info */}
           <SectionReveal>
-            <div className="eco-badge mb-4">
+            <div className="eco-badge-light mb-4">
               <Envelope size={18} weight="fill" />
               Igényfelmérés
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-cyan-900 mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Kérjen<br />
-              <span className="text-gradient-green">ajánlatot</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-sky-300">ajánlatot</span>
             </h2>
-            <p className="text-gray-600 text-lg mb-10 leading-relaxed">
-              Töltse ki az igényfelmérést, és <strong>24 órán belül visszahívjuk</strong>. A helyszíni felmérés és az árajánlat <strong>díjmentes</strong>, kötelezettség nélkül.
+            <p className="text-cyan-100/80 text-lg mb-10 leading-relaxed">
+              Töltse ki az igényfelmérést, és <strong className="text-white">24 órán belül visszahívjuk</strong>. A helyszíni felmérés és az árajánlat <strong className="text-white">díjmentes</strong>, kötelezettség nélkül.
             </p>
 
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="icon-container-eco">
+                <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center text-cyan-300">
                   <Phone size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500">Telefonszám</div>
-                  <div className="font-semibold text-cyan-800">Hamarosan elérhető</div>
+                  <div className="text-sm text-cyan-300/60">Telefonszám</div>
+                  <div className="font-semibold text-white">Hamarosan elérhető</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="icon-container-eco">
+                <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center text-cyan-300">
                   <Envelope size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500">Email</div>
-                  <div className="font-semibold text-cyan-800">Hamarosan elérhető</div>
+                  <div className="text-sm text-cyan-300/60">Email</div>
+                  <div className="font-semibold text-white">Hamarosan elérhető</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="icon-container-eco">
+                <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center text-cyan-300">
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <div className="text-sm text-gray-500">Szolgáltatási terület</div>
-                  <div className="font-semibold text-cyan-800">Egész Magyarország</div>
+                  <div className="text-sm text-cyan-300/60">Szolgáltatási terület</div>
+                  <div className="font-semibold text-white">Egész Magyarország</div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-10 p-5 bg-white border-l-4 border-cyan-500 rounded-r-xl">
-              <p className="text-gray-700 text-sm">
-                <span className="font-bold text-cyan-700">Ne várjon!</span> A halogatás csak növeli a felújítási költségeket. Kérjen ingyenes felmérést most!
+            <div className="mt-10 p-5 bg-white/5 backdrop-blur-sm border-l-4 border-cyan-400 rounded-r-xl">
+              <p className="text-cyan-100/80 text-sm">
+                <span className="font-bold text-cyan-300">Ne várjon!</span> A halogatás csak növeli a felújítási költségeket. Kérjen ingyenes felmérést most!
               </p>
             </div>
           </SectionReveal>
 
-          {/* Right side - Questionnaire */}
+          {/* Right side - Questionnaire with LED glow */}
           <SectionReveal delay={0.2}>
-            <div className="quote-form-container" data-testid="questionnaire-container">
+            <div className="quote-form-glow-wrapper" data-testid="questionnaire-glow">
+              <div className="quote-form-container-dark" data-testid="questionnaire-container">
               {/* Step indicator */}
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-gray-500 uppercase tracking-widest font-semibold">
@@ -1878,6 +1885,7 @@ const QuoteFormSection = () => {
               <p className="text-xs text-gray-400 text-center mt-4">
                 Az ajánlatkérés díjmentes és kötelezettségmentes.
               </p>
+              </div>
             </div>
           </SectionReveal>
         </div>
