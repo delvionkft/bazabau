@@ -1452,14 +1452,14 @@ const QuoteFormSection = () => {
   };
 
   const serviceLabels = {
-    hazepites: "Kulcsrakész Házépítés",
-    felujitas: "Felújítás & Átalakítás",
-    tetofelujitas: "Tetőfelújítás",
-    bovites: "Bővítés & Hozzáépítés",
-    belsoepiteszet: "Belsőépítészet",
-    energia: "Szigetelés & Energetika",
+    "ipari-epites": "Ipari & Kereskedelmi Építés",
+    "irodafelujitas": "Irodafelújítás & Átalakítás",
+    "csarnok-teto": "Csarnok & Tetőfelújítás",
+    "bovites": "Bővítés & Hozzáépítés",
+    "fitout": "Belsőépítészet & Fit-out",
+    "energia": "Szigetelés & Energetika",
   };
-  const areaLabels = { small: "Kis munka (10–30 m²)", medium: "Közepes (30–80 m²)", large: "Nagy (80 m² felett)" };
+  const areaLabels = { small: "Kis munka (100 m² alatt)", medium: "Közepes (100–500 m²)", large: "Nagy (500 m² felett)" };
   const propertyLabels = { iroda: "Iroda / irodaház", csarnok: "Csarnok / raktár", uzlet: "Üzlethelyiség", ipari: "Ipari telephely", egyeb: "Egyéb" };
   const timelineLabels = { urgent: "Azonnal, vagy 1-2 héten belül", "2-4-weeks": "2-4 héten belül", "1-2-month": "1-2 hónapon belül" };
 
