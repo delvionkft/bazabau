@@ -1485,7 +1485,7 @@ const QuoteFormSection = () => {
       await axios.post(`${API}/quote-request`, formData);
       // EmailJS küldés külön (ha nem sikerül, a mentés akkor is megvan)
       try {
-        await emailjs.send("service_bizxbg7", "template_an3aroj", emailData, "AmDNjD28-9D8dNhQj");
+        await emailjs.send("service_bizxbg7", "template_an3aroj", emailData, "6A-DsULafdeZHhGG6");
       } catch (emailErr) {
         console.error("EmailJS hiba:", emailErr);
       }
