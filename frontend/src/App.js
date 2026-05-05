@@ -1409,9 +1409,9 @@ const QuoteFormSection = () => {
   ];
 
   const areaSizeOptions = [
-    { id: "small", label: "Kis munka (50 m² alatt)" },
-    { id: "medium", label: "Közepes (50–200 m²)" },
-    { id: "large", label: "Nagy (200 m² felett)" },
+    { id: "small", label: "Kis munka (100 m² alatt)" },
+    { id: "medium", label: "Közepes (100–500 m²)" },
+    { id: "large", label: "Nagy (500 m² felett)" },
   ];
 
   const propertyOptions = [
