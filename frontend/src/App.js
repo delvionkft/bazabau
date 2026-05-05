@@ -1481,10 +1481,14 @@ const QuoteFormSection = () => {
         project_description: formData.project_description || "Nem adta meg",
       };
 
-      await Promise.all([
-        axios.post(`${API}/quote-request`, formData),
-        emailjs.send("service_bizxbg7", "template_an3aroj", emailData, "AmDNjD28-9D8dNhQj").then(() => console.log("EmailJS sent:", JSON.stringify(emailData))),
-      ]);
+      // Backend mentés mindig
+      await axios.post(`${API}/quote-request`, formData);
+      // EmailJS küldés külön (ha nem sikerül, a mentés akkor is megvan)
+      try {
+        await emailjs.send("service_bizxbg7", "template_an3aroj", emailData, "AmDNjD28-9D8dNhQj");
+      } catch (emailErr) {
+        console.error("EmailJS hiba:", emailErr);
+      }
       setSubmitted(true);
       toast.success("Köszönjük! Hamarosan felvesszük Önnel a kapcsolatot!");
     } catch (error) {
