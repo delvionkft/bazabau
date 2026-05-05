@@ -1483,7 +1483,7 @@ const QuoteFormSection = () => {
 
       await Promise.all([
         axios.post(`${API}/quote-request`, formData),
-        emailjs.send("service_bizxbg7", "template_cuitdq6", emailData, "E5WkhnwYpbX3acuqz"),
+        emailjs.send("service_bizxbg7", "template_cuitdq6", emailData, "E5WkhnwYpbX3acuqz").then(() => console.log("EmailJS sent:", JSON.stringify(emailData))),
       ]);
       setSubmitted(true);
       toast.success("Köszönjük! Hamarosan felvesszük Önnel a kapcsolatot!");
