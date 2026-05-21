@@ -50,8 +50,8 @@ const API = `${BACKEND_URL}/api`;
 
 // Images
 const IMAGES = {
-  logo: "https://customer-assets.emergentagent.com/job_b7691767-1bf0-4313-b47a-ea28c42479d8/artifacts/79cyln4d_Alpinista%20%20m%C3%A1solata%20%2816%29.png",
-  logoLight: "https://customer-assets.emergentagent.com/job_b7691767-1bf0-4313-b47a-ea28c42479d8/artifacts/79cyln4d_Alpinista%20%20m%C3%A1solata%20%2816%29.png",
+  logo: "/logo.png",
+  logoLight: "/logo.png",
   hero: "https://images.unsplash.com/photo-1630705683475-c645b897ef22?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
   portfolio1: "https://images.unsplash.com/photo-1766021736631-d2f15082aa59?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
   portfolio2: "https://images.unsplash.com/photo-1770816307742-5e6d3d778838?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
