@@ -120,10 +120,7 @@ const ScrollProgressBar = () => {
 
 // Floating Action Buttons (Smart Functions)
 const FloatingActions = () => {
-  const [showCallbackForm, setShowCallbackForm] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [callbackPhone, setCallbackPhone] = useState("");
-  const [callbackLoading, setCallbackLoading] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -135,28 +132,6 @@ const FloatingActions = () => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleCallbackSubmit = async (e) => {
-    e.preventDefault();
-    setCallbackLoading(true);
-    try {
-      await axios.post(`${API}/quote-request`, {
-        name: "Visszahívás kérés",
-        email: "callback@request.hu",
-        phone: callbackPhone,
-        service_type: "callback",
-        project_description: "Visszahívást kérek",
-        location: "N/A"
-      });
-      toast.success("Visszahívási kérését rögzítettük! Hamarosan hívjuk!");
-      setCallbackPhone("");
-      setShowCallbackForm(false);
-    } catch (error) {
-      toast.error("Hiba történt. Próbálja újra!");
-    } finally {
-      setCallbackLoading(false);
-    }
   };
 
   return (
@@ -177,64 +152,19 @@ const FloatingActions = () => {
         )}
       </AnimatePresence>
 
-      {/* Callback Request Button & Form */}
-      <div className="fixed bottom-4 left-4 z-40">
-        <AnimatePresence>
-          {showCallbackForm && (
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.9 }}
-              className="absolute bottom-14 left-0 bg-white rounded-2xl shadow-2xl p-4 md:p-6 w-72 md:w-80 border border-cyan-100"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-cyan-800">Visszahívást kérek</h3>
-                <button 
-                  onClick={() => setShowCallbackForm(false)}
-                  className="text-gray-400 hover:text-gray-600"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-              <p className="text-sm text-gray-500 mb-4">
-                Adja meg telefonszámát és hamarosan hívjuk!
-              </p>
-              <form onSubmit={handleCallbackSubmit}>
-                <Input
-                  type="tel"
-                  value={callbackPhone}
-                  onChange={(e) => setCallbackPhone(e.target.value)}
-                  placeholder="+36 XX XXX XXXX"
-                  required
-                  className="input-light mb-3"
-                  data-testid="callback-phone"
-                />
-                <Button 
-                  type="submit" 
-                  className="btn-green w-full"
-                  disabled={callbackLoading}
-                  data-testid="callback-submit"
-                >
-                  {callbackLoading ? "Küldés..." : "Hívjanak vissza!"}
-                  <PhoneCall className="ml-2" size={18} />
-                </Button>
-              </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => setShowCallbackForm(!showCallbackForm)}
-          className={`w-10 h-10 md:w-14 md:h-14 rounded-full shadow-lg flex items-center justify-center transition-colors ${
-            showCallbackForm ? "bg-gray-600" : "bg-cyan-600 hover:bg-cyan-700"
-          } text-white`}
-          data-testid="callback-button"
-        >
-          {showCallbackForm ? <X size={20} /> : <PhoneCall size={20} />}
-        </motion.button>
-      </div>
+      {/* Pulsing Call Button */}
+      <a
+        href="tel:+36702602689"
+        className="call-btn-pulse fixed bottom-4 left-4 z-40"
+        data-testid="call-button"
+      >
+        <span className="call-btn-ring" />
+        <span className="call-btn-ring call-btn-ring-2" />
+        <span className="call-btn-inner">
+          <Phone size={22} weight="fill" />
+        </span>
+        <span className="call-btn-label">Hívjon most!</span>
+      </a>
 
       {/* Quick Calculator Floating Button - hidden on small mobile */}
       <motion.a
@@ -1562,7 +1492,7 @@ const QuoteFormSection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-cyan-300/60">Telefonszám</div>
-                  <div className="font-semibold text-white">Hamarosan elérhető</div>
+                  <div className="font-semibold text-white">+36 70 260 2689</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -1571,7 +1501,7 @@ const QuoteFormSection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-cyan-300/60">Email</div>
-                  <div className="font-semibold text-white">Hamarosan elérhető</div>
+                  <div className="font-semibold text-white">baza.bau.kft@gmail.com</div>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -1969,11 +1899,11 @@ const Footer = () => {
             </li>
             <li className="flex items-center gap-3">
               <Phone size={16} className="text-cyan-400" />
-              Hamarosan
+              +36 70 260 2689
             </li>
             <li className="flex items-center gap-3">
               <Envelope size={16} className="text-cyan-400" />
-              Hamarosan
+              baza.bau.kft@gmail.com
             </li>
           </ul>
         </div>
