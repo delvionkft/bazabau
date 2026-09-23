@@ -52,11 +52,11 @@ const API = `${BACKEND_URL}/api`;
 const IMAGES = {
   logo: "/logo.png",
   logoLight: "/logo.png",
-  hero: "https://images.unsplash.com/photo-1630705683475-c645b897ef22?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio1: "https://images.unsplash.com/photo-1766021736631-d2f15082aa59?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio2: "https://images.unsplash.com/photo-1770816307742-5e6d3d778838?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio3: "https://images.unsplash.com/photo-1772298783095-be38fa901232?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85",
-  portfolio4: "https://images.unsplash.com/photo-1762506938771-8045d0642c54?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85"
+  hero: "/ref4.jpg",
+  portfolio1: "/ref2.jpg",
+  portfolio2: "/ref1.jpg",
+  portfolio3: "/ref3.jpg",
+  portfolio4: "/ref5.jpg"
 };
 
 // Animated Counter Component
