@@ -360,7 +360,7 @@ const HeroSection = () => {
           >
             <div className="eco-badge">
               <HardHat size={18} weight="fill" />
-              Ipari & Kereskedelmi Kivitelezés
+              Generálkivitelezés & Felújítás
             </div>
             <LiveProjectCounter />
           </motion.div>
@@ -373,7 +373,7 @@ const HeroSection = () => {
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Építünk, amiben<br />
-            <span className="text-gradient-green">dolgozni jó</span>
+            <span className="text-gradient-green">élni jó</span>
           </motion.h1>
 
           <motion.p
@@ -382,7 +382,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Prémium kivitelezés vállalkozásoknak. Iroda, csarnok, üzlet — 
+            Prémium kivitelezés családoknak. Házépítés, felújítás, bővítés — 
             határidőre, fix áron, kulcsrakész állapotban.
           </motion.p>
 
@@ -445,8 +445,8 @@ const HeroSection = () => {
 // Stats Section
 const StatsSection = () => {
   const stats = [
-    { value: "347", suffix: "+", label: "Sikeres Projekt", sublabel: "ipari & kereskedelmi", icon: <House size={28} weight="duotone" />, accent: "from-cyan-400 to-sky-400" },
-    { value: "18", suffix: "K m²", label: "Kivitelezett Terület", sublabel: "csarnok, iroda, üzlet", icon: <Ruler size={28} weight="duotone" />, accent: "from-teal-400 to-cyan-400" },
+    { value: "347", suffix: "+", label: "Sikeres Projekt", sublabel: "családi ház & felújítás", icon: <House size={28} weight="duotone" />, accent: "from-cyan-400 to-sky-400" },
+    { value: "18", suffix: "K m²", label: "Kivitelezett Terület", sublabel: "ház, lakás, tető", icon: <Ruler size={28} weight="duotone" />, accent: "from-teal-400 to-cyan-400" },
     { value: "32", suffix: " fő", label: "Saját Szakember", sublabel: "nem alvállalkozó", icon: <Users size={28} weight="duotone" />, accent: "from-sky-400 to-teal-400" },
     { value: "98", suffix: "%", label: "Határidőre Kész", sublabel: "kötbérrel garantálva", icon: <Clock size={28} weight="duotone" />, accent: "from-cyan-300 to-sky-500" },
   ];
@@ -511,7 +511,7 @@ const StatsSection = () => {
 const ProblemSolutionSection = () => {
   const problems = [
     { icon: <CurrencyCircleDollar size={24} />, text: "Rejtett költségek és utólagos felárak" },
-    { icon: <Clock size={24} />, text: "Csúszó határidők, leálló üzlet" },
+    { icon: <Clock size={24} />, text: "Csúszó határidők, elhúzódó felújítás" },
     { icon: <Users size={24} />, text: "Koordinálatlan alvállalkozók" },
     { icon: <Shield size={24} />, text: "Garancia nélküli, szavatossági problémák" },
   ];
@@ -534,7 +534,7 @@ const ProblemSolutionSection = () => {
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-cyan-900" style={{ fontFamily: "'Outfit', sans-serif" }}>
               Az építkezés nem állíthatja meg<br />
-              <span className="text-gradient-green">a vállalkozását</span>
+              <span className="text-gradient-green">az otthonát</span>
             </h2>
           </div>
         </SectionReveal>
@@ -592,46 +592,46 @@ const ServicesSection = () => {
   const services = [
     {
       icon: <House size={36} weight="duotone" />,
-      title: "Ipari & Kereskedelmi Építés",
-      description: "Csarnokok, raktárak, üzlethelyiségek kulcsrakész kivitelezése az engedélyezéstől az átadásig.",
+      title: "Kulcsrakész Házépítés",
+      description: "Családi házak, ikerházak, sorházak tervezése és kulcsrakész kivitelezése az alapoktól a beköltözésig.",
       badge: "Kulcsrakész",
-      features: ["Csarnoképítés", "Üzlethelyiség", "Raktár"],
+      features: ["Családi ház", "Ikerház", "Sorház"],
       image: "https://images.unsplash.com/photo-1772306814076-ff65f53ac438?w=800&q=80",
       color: "from-cyan-500 to-sky-600"
     },
     {
       icon: <Wrench size={36} weight="duotone" />,
-      title: "Irodafelújítás & Átalakítás",
-      description: "Teljes körű iroda- és üzletfelújítás, térátalakítás, üzletmenet melletti kivitelezéssel.",
+      title: "Lakásfelújítás & Átalakítás",
+      description: "Teljes körű lakás- és házfelújítás, térátalakítás, fürdőszoba és konyha korszerűsítés.",
       badge: "Népszerű",
-      features: ["Irodafelújítás", "Üzlet átalakítás", "Open office"],
+      features: ["Lakásfelújítás", "Fürdőszoba", "Konyha"],
       image: "https://images.unsplash.com/photo-1770816307742-5e6d3d778838?w=800&q=80",
       color: "from-sky-500 to-cyan-600"
     },
     {
       icon: <Wall size={36} weight="duotone" />,
-      title: "Csarnok & Tetőfelújítás",
-      description: "Ipari tetőcsere, csarnok tetőjavítás, szigetelés — minimális üzemszünettel.",
+      title: "Tetőfelújítás & Tetőcsere",
+      description: "Komplett tetőcsere, tetőjavítás, cserepezés, bádogos munka és tetőszigetelés.",
       badge: "Szakértő",
-      features: ["Csarnok tető", "Ipari szigetelés", "Bádogos munka"],
+      features: ["Tetőcsere", "Cserepezés", "Bádogos munka"],
       image: "https://images.unsplash.com/photo-1771164211037-d89b54554a14?w=800&q=80",
       color: "from-cyan-600 to-sky-500"
     },
     {
       icon: <Buildings size={36} weight="duotone" />,
       title: "Bővítés & Hozzáépítés",
-      description: "Meglévő épületek bővítése, emeletráépítés, telephely fejlesztés.",
+      description: "Meglévő otthonok bővítése, emeletráépítés, garázs, terasz és melléképületek.",
       badge: "Teljes körű",
-      features: ["Raktár bővítés", "Emeletráépítés", "Telephely fejlesztés"],
+      features: ["Emeletráépítés", "Garázs", "Terasz"],
       image: "https://images.unsplash.com/photo-1656829481918-398458ba16ce?w=800&q=80",
       color: "from-sky-600 to-cyan-500"
     },
     {
       icon: <PaintBrush size={36} weight="duotone" />,
-      title: "Belsőépítészet & Fit-out",
-      description: "Iroda fit-out, üzletberendezés, gépészet, villanyszerelés — egy kivitelezőtől.",
+      title: "Belsőépítészet & Burkolás",
+      description: "Komplett belsőépítészet, burkolás, festés, gipszkartonozás, parkettázás — egy kivitelezőtől.",
       badge: "Komplex",
-      features: ["Iroda fit-out", "Gépészet", "Villanyszerelés"],
+      features: ["Burkolás", "Festés", "Gipszkarton"],
       image: "https://images.unsplash.com/photo-1680781336783-8382d382e892?w=800&q=80",
       color: "from-cyan-500 to-sky-600"
     },
@@ -802,7 +802,7 @@ const USPSection = () => {
       icon: <Clock size={32} weight="duotone" />, 
       title: "Kötbéres Határidő", 
       desc: "Ha csúszunk, mi fizetünk — szerződésben",
-      details: "Minden nap késésért napi kötbért vállalunk szerződésben. Egy vállalkozás nem engedheti meg, hogy a kivitelezés heteket csússzon — nálunk nem fog.",
+      details: "Minden nap késésért napi kötbért vállalunk szerződésben. Egy család nem engedheti meg, hogy a költözés heteket csússzon — nálunk nem fog.",
       stat: "98%",
       statLabel: "Határidőre kész",
       savings: { amount: "0 nap", desc: "Csúszás miatti bevételkiesés" },
@@ -811,8 +811,8 @@ const USPSection = () => {
     { 
       icon: <Shield size={32} weight="duotone" />, 
       title: "Üzemmenet Melletti Kivitelezés", 
-      desc: "Dolgozunk, miközben Ön is dolgozik",
-      details: "Irodafelújítás, boltátalakítás? Úgy szervezzük a munkát, hogy az Ön üzletmenete zavartalanul folytatódhasson. Szakaszolás, hétvégi munka, zajcsökkentés — megoldjuk.",
+      desc: "Dolgozunk, miközben Ön otthon van",
+      details: "Lakásfelújítás, házátalakítás? Úgy szervezzük a munkát, hogy a mindennapi élete zavartalanul folytatódhasson. Szakaszolás, hétvégi munka, zajcsökkentés — megoldjuk.",
       stat: "0%",
       statLabel: "Üzemszünet",
       savings: { amount: "Folyamatos", desc: "Bevétel a felújítás alatt is" },
@@ -822,7 +822,7 @@ const USPSection = () => {
       icon: <FileText size={32} weight="duotone" />, 
       title: "Fix Áras Szerződés", 
       desc: "Amiben megegyeztünk, annyi — rejtett költségek nélkül",
-      details: "Részletes, tételes árajánlat, fix végösszeg. Nincs 'előre nem látható költség' meglepetés. Tervezhető büdzsé, átlátható számlázás — ahogy egy cégnek kell.",
+      details: "Részletes, tételes árajánlat, fix végösszeg. Nincs 'előre nem látható költség' meglepetés. Tervezhető büdzsé, átlátható számlázás — ahogy egy családnak kell.",
       stat: "0 Ft",
       statLabel: "Rejtett költség",
       savings: { amount: "10-15%", desc: "Megspórolt utólagos felár" },
@@ -832,7 +832,7 @@ const USPSection = () => {
       icon: <Ruler size={32} weight="duotone" />, 
       title: "Komplex Engedélyeztetés", 
       desc: "Intézzük az összes papírmunkát Ön helyett",
-      details: "Építési engedély, tűzvédelmi terv, statika, hatósági egyeztetés — mindet mi intézzük. Ön csak a kulcsot veszi át a kész létesítménynél.",
+      details: "Építési engedély, tervrajz, statika, hatósági egyeztetés — mindet mi intézzük. Ön csak a kulcsot veszi át a kész otthonnál.",
       stat: "100%",
       statLabel: "Ügyintézés",
       savings: { amount: "Hónapok", desc: "Megspórolt ügyintézési idő" },
@@ -851,8 +851,8 @@ const USPSection = () => {
     { 
       icon: <Camera size={32} weight="duotone" />, 
       title: "Heti Fotós Riport", 
-      desc: "Kövesse a projektet anélkül, hogy kilépne az irodájából",
-      details: "Minden héten részletes képes beszámolót kap e-mailben. Akár az irodájából, akár külföldről is nyomon követheti, hol tart a kivitelezés.",
+      desc: "Kövesse a projektet anélkül, hogy hazamenne a munkából",
+      details: "Minden héten részletes képes beszámolót kap e-mailben. Akár a munkahelyéről, akár nyaralásról is nyomon követheti, hol tart az otthona.",
       stat: "52",
       statLabel: "Riport évente",
       savings: { amount: "Átláthatóság", desc: "Teljes kontroll a távolból is" },
@@ -1059,7 +1059,7 @@ const ReferencesSection = () => {
     {
       id: 1,
       category: "uj-epites",
-      title: "Logisztikai Csarnok",
+      title: "Családi Ház Építés",
       location: "Budaörs",
       image: IMAGES.portfolio1,
       size: "1200 m²",
@@ -1068,7 +1068,7 @@ const ReferencesSection = () => {
     {
       id: 2,
       category: "felujitas",
-      title: "Irodaház Felújítás",
+      title: "Lakásfelújítás",
       location: "Budapest, XI. ker.",
       image: IMAGES.portfolio2,
       size: "450 m²",
@@ -1077,7 +1077,7 @@ const ReferencesSection = () => {
     {
       id: 3,
       category: "bovites",
-      title: "Raktárbővítés",
+      title: "Tetőcsere & Bővítés",
       location: "Szentendre",
       image: IMAGES.portfolio3,
       size: "800 m²",
@@ -1086,7 +1086,7 @@ const ReferencesSection = () => {
     {
       id: 4,
       category: "uj-epites",
-      title: "Kereskedelmi Centrum",
+      title: "Ikerház Építés",
       location: "Érd",
       image: IMAGES.portfolio4,
       size: "2400 m²",
@@ -1251,13 +1251,13 @@ const TestimonialsSection = () => {
     {
       name: "Tóth Gábor",
       role: "Ügyvezető, Logisztikai Kft.",
-      text: "A csarnokunk 6 hónap alatt készült el, pontosan a megbeszélt áron. A heti fotós riportok és a dedikált projektvezetés kiemelkedő volt.",
+      text: "A házunk 6 hónap alatt készült el, pontosan a megbeszélt áron. A heti fotós riportok és a dedikált projektvezetés kiemelkedő volt.",
       rating: 5
     },
     {
       name: "Horváth Katalin",
       role: "Irodavezető, IT cég",
-      text: "Az irodafelújítást úgy oldották meg, hogy az üzletmenetet minimálisan zavarta. Profi koordináció, kiváló minőség — ajánlom mindenkinek.",
+      text: "A lakásfelújítást úgy oldották meg, hogy a mindennapi életünket minimálisan zavarta. Profi koordináció, kiváló minőség — ajánlom mindenkinek.",
       rating: 5
     },
     {
@@ -1330,11 +1330,11 @@ const QuoteFormSection = () => {
   });
 
   const serviceOptions = [
-    { id: "ipari-epites", label: "Ipari & Kereskedelmi Építés", icon: <House size={22} weight="duotone" /> },
-    { id: "irodafelujitas", label: "Irodafelújítás & Átalakítás", icon: <Wrench size={22} weight="duotone" /> },
-    { id: "csarnok-teto", label: "Csarnok & Tetőfelújítás", icon: <Wall size={22} weight="duotone" /> },
+    { id: "hazepites", label: "Kulcsrakész Házépítés", icon: <House size={22} weight="duotone" /> },
+    { id: "felujitas", label: "Lakásfelújítás & Átalakítás", icon: <Wrench size={22} weight="duotone" /> },
+    { id: "tetofelujitas", label: "Tetőfelújítás & Tetőcsere", icon: <Wall size={22} weight="duotone" /> },
     { id: "bovites", label: "Bővítés & Hozzáépítés", icon: <Buildings size={22} weight="duotone" /> },
-    { id: "fitout", label: "Belsőépítészet & Fit-out", icon: <PaintBrush size={22} weight="duotone" /> },
+    { id: "belsoepiteszet", label: "Belsőépítészet & Burkolás", icon: <PaintBrush size={22} weight="duotone" /> },
     { id: "energia", label: "Szigetelés & Energetika", icon: <Shield size={22} weight="duotone" /> },
   ];
 
@@ -1345,10 +1345,10 @@ const QuoteFormSection = () => {
   ];
 
   const propertyOptions = [
-    { id: "iroda", label: "Iroda / irodaház", icon: <Buildings size={22} weight="duotone" /> },
-    { id: "csarnok", label: "Csarnok / raktár", icon: <House size={22} weight="duotone" /> },
-    { id: "uzlet", label: "Üzlethelyiség", icon: <Buildings size={22} weight="duotone" /> },
-    { id: "ipari", label: "Ipari telephely", icon: <HardHat size={22} weight="duotone" /> },
+    { id: "haz", label: "Családi ház", icon: <House size={22} weight="duotone" /> },
+    { id: "lakas", label: "Lakás / társasház", icon: <Buildings size={22} weight="duotone" /> },
+    { id: "nyaralo", label: "Nyaraló / vidéki ház", icon: <House size={22} weight="duotone" /> },
+    { id: "telek", label: "Üres telek (új építés)", icon: <HardHat size={22} weight="duotone" /> },
     { id: "egyeb", label: "Egyéb", icon: <HardHat size={22} weight="duotone" /> },
   ];
 
@@ -1382,15 +1382,15 @@ const QuoteFormSection = () => {
   };
 
   const serviceLabels = {
-    "ipari-epites": "Ipari & Kereskedelmi Építés",
-    "irodafelujitas": "Irodafelújítás & Átalakítás",
-    "csarnok-teto": "Csarnok & Tetőfelújítás",
+    "hazepites": "Kulcsrakész Házépítés",
+    "felujitas": "Lakásfelújítás & Átalakítás",
+    "tetofelujitas": "Tetőfelújítás & Tetőcsere",
     "bovites": "Bővítés & Hozzáépítés",
-    "fitout": "Belsőépítészet & Fit-out",
+    "belsoepiteszet": "Belsőépítészet & Burkolás",
     "energia": "Szigetelés & Energetika",
   };
   const areaLabels = { small: "Kis munka (100 m² alatt)", medium: "Közepes (100–500 m²)", large: "Nagy (500 m² felett)" };
-  const propertyLabels = { iroda: "Iroda / irodaház", csarnok: "Csarnok / raktár", uzlet: "Üzlethelyiség", ipari: "Ipari telephely", egyeb: "Egyéb" };
+  const propertyLabels = { haz: "Családi ház", lakas: "Lakás / társasház", nyaralo: "Nyaraló / vidéki ház", telek: "Üres telek (új építés)", egyeb: "Egyéb" };
   const timelineLabels = { urgent: "Azonnal, vagy 1-2 héten belül", "2-4-weeks": "2-4 héten belül", "1-2-month": "1-2 hónapon belül" };
 
   const handleSubmit = async () => {
@@ -1870,23 +1870,23 @@ const Footer = () => {
               <img src="/logo-dark.png" alt="Báza-Bau Kft." className="h-12 md:h-16" />
             </div>
             <p className="text-cyan-200 max-w-md leading-relaxed mb-6 text-sm md:text-base">
-              Prémium kivitelezés vállalkozásoknak egész Magyarországon. 
+              Prémium generálkivitelezés családoknak egész Magyarországon. 
               Megbízható kivitelezés, garantált határidők.
             </p>
             <div className="inline-flex items-center gap-2 bg-cyan-700 text-cyan-100 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold">
               <HardHat size={14} weight="fill" />
-              Ipari & Kereskedelmi Kivitelezés
+              Generálkivitelezés & Felújítás
             </div>
           </div>
         
         <div>
           <h4 className="font-bold text-white mb-4 md:mb-6 text-sm md:text-base" style={{ fontFamily: "'Outfit', sans-serif" }}>Szolgáltatások</h4>
           <ul className="space-y-2 md:space-y-3 text-cyan-200 text-sm">
-            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Ipari & kereskedelmi építés</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Irodafelújítás</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Csarnok & tetőfelújítás</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Kulcsrakész házépítés</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Lakásfelújítás</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Tetőfelújítás & tetőcsere</a></li>
             <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Bővítés</a></li>
-            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Belsőépítészet & fit-out</a></li>
+            <li><a href="#szolgaltatasok" className="hover:text-white transition-colors">Belsőépítészet & burkolás</a></li>
           </ul>
         </div>
         
