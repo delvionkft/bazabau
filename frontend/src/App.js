@@ -596,7 +596,7 @@ const ServicesSection = () => {
       description: "Családi házak, ikerházak, sorházak tervezése és kulcsrakész kivitelezése az alapoktól a beköltözésig.",
       badge: "Kulcsrakész",
       features: ["Családi ház", "Ikerház", "Sorház"],
-      image: "https://images.unsplash.com/photo-1772306814076-ff65f53ac438?w=800&q=80",
+      image: "https://images.pexels.com/photos/27938318/pexels-photo-27938318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       color: "from-cyan-500 to-sky-600"
     },
     {
@@ -614,7 +614,7 @@ const ServicesSection = () => {
       description: "Komplett tetőcsere, tetőjavítás, cserepezés, bádogos munka és tetőszigetelés.",
       badge: "Szakértő",
       features: ["Tetőcsere", "Cserepezés", "Bádogos munka"],
-      image: "https://images.unsplash.com/photo-1771164211037-d89b54554a14?w=800&q=80",
+      image: "https://images.pexels.com/photos/31771166/pexels-photo-31771166.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       color: "from-cyan-600 to-sky-500"
     },
     {
