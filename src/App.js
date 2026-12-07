@@ -144,6 +144,7 @@ const FloatingActions = () => {
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
             className="fixed bottom-4 right-4 z-40 w-10 h-10 md:w-12 md:h-12 bg-cyan-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-cyan-700 transition-colors"
+            aria-label="Vissza az oldal tetejére"
             data-testid="scroll-to-top"
           >
             <CaretUp size={20} weight="bold" />
@@ -171,6 +172,7 @@ const FloatingActions = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         className="fixed bottom-16 md:bottom-20 left-4 z-40 w-10 h-10 md:w-14 md:h-14 bg-cyan-500 text-white rounded-full shadow-lg hidden sm:flex items-center justify-center hover:bg-cyan-600 transition-colors"
+        aria-label="Ajánlatkérés"
         data-testid="quick-calculator"
       >
         <Calculator size={20} />
@@ -268,6 +270,8 @@ const Header = () => {
           <button
             className="lg:hidden p-2 text-cyan-800"
             onClick={() => setMobileMenuOpen(true)}
+            aria-label="Menü megnyitása"
+            aria-expanded={mobileMenuOpen}
             data-testid="mobile-menu-button"
           >
             <List size={28} weight="bold" />
@@ -283,10 +287,11 @@ const Header = () => {
       <div className={`mobile-menu-panel ${mobileMenuOpen ? "active" : ""}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-10">
-            <img src={IMAGES.logoLight} alt="Báza-Bau" className="h-16" />
+            <img src={IMAGES.logoLight} alt="Báza-Bau" className="h-16" loading="lazy" decoding="async" />
             <button 
               onClick={() => setMobileMenuOpen(false)}
               className="text-cyan-800 p-2"
+              aria-label="Menü bezárása"
               data-testid="close-mobile-menu"
             >
               <X size={28} weight="bold" />
@@ -707,6 +712,8 @@ const ServicesSection = () => {
                 {/* Image */}
                 <div className="relative h-48 md:h-64 overflow-hidden">
                   <motion.img 
+                    loading="lazy"
+                    decoding="async"
                     src={services[activeService].image} 
                     alt={services[activeService].title}
                     className="w-full h-full object-cover"
@@ -1133,7 +1140,7 @@ const ReferencesSection = () => {
               <SectionReveal key={ref.id} delay={index * 0.1}>
                 <div className="reference-card-eco" data-testid={`reference-card-${index}`}>
                   <div className="image-container">
-                    <img src={ref.image} alt={ref.title} />
+                    <img src={ref.image} alt={ref.title} loading="lazy" decoding="async" />
                     <div className="category-badge">
                       {filters.find(f => f.id === ref.category)?.label}
                     </div>
@@ -1896,7 +1903,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-12 md:mb-16">
           <div className="lg:col-span-2">
             <div className="inline-block bg-white rounded-2xl p-3 md:p-4 mb-6 shadow-lg">
-              <img src={IMAGES.logoDark} alt="Báza-Bau Kft." className="h-12 md:h-16" />
+              <img src={IMAGES.logoDark} alt="Báza-Bau Kft." className="h-12 md:h-16" loading="lazy" decoding="async" />
             </div>
             <p className="text-cyan-200 max-w-md leading-relaxed mb-6 text-sm md:text-base">
               Prémium generálkivitelezés családoknak egész Magyarországon. 

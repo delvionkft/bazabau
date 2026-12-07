@@ -21,6 +21,9 @@ Node 22 kell hozzá (a Vercel is ezt használja, lásd `package.json` → `engin
    Semmit nem kell átírni, környezeti változó sem kell.
 3. **Deploy.** Utána: Project → Settings → Domains → `bazabaukft.hu` és `www.bazabaukft.hu` hozzáadása,
    majd a domain-szolgáltatónál a Vercel által megadott DNS rekordok beállítása.
+   Az elsődleges cím a **`www.bazabaukft.hu`** (a www nélküli erre irányít át); a canonical, az OG-kép,
+   a sitemap és a robots.txt is erre mutat. Ha ezt valaha megfordítjátok, ezeket is át kell írni.
+4. Project → Settings → Environments → Production → Branch Tracking: **`main`**.
 4. **EmailJS** (emailjs.com → Account → Security): ha be van kapcsolva a domain-korlátozás, vedd fel az új
    domaint (és a `*.vercel.app` címet a teszteléshez), különben az űrlap nem tud küldeni.
    Ugyanitt érdemes bekapcsolni a rate limitet a spam ellen.
