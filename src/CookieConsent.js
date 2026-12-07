@@ -49,6 +49,9 @@ const loadMetaPixel = () => {
   script.src = "https://connect.facebook.net/en_US/fbevents.js";
   document.head.appendChild(script);
 
+  // Only PageView and Lead are sent: no automatic button-click/page-metadata events,
+  // which keeps what the cookie policy says true.
+  window.fbq("set", "autoConfig", false, META_PIXEL_ID);
   window.fbq("init", META_PIXEL_ID);
   window.fbq("track", "PageView");
 };

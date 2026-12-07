@@ -9,7 +9,12 @@ const env = process.env;
 const PUBLIC_URL = env.PUBLIC_URL || "";
 
 /** Prefix a /public asset path so it works both at the domain root and from a relative build. */
-export const asset = (path) => `${PUBLIC_URL}${path}`;
+// In the preview build PUBLIC_URL is "." (relative). Resolve it against the page, because a relative
+// url() handed to CSS through a custom property would otherwise resolve against the stylesheet's folder.
+export const asset = (path) => {
+  const url = `${PUBLIC_URL}${path}`;
+  return url.startsWith(".") && typeof document !== "undefined" ? new URL(url, document.baseURI).href : url;
+};
 
 /** Preview mode (Claude artifact): the quote form is shown but never sends anything. */
 export const DEMO_MODE = env.REACT_APP_DEMO_MODE === "true";

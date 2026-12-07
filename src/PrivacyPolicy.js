@@ -1,8 +1,11 @@
 import React from "react";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
+import usePageMeta from "@/usePageMeta";
+import { COMPANY } from "@/config";
 
 const PrivacyPolicy = () => {
+  usePageMeta("Adatvédelmi tájékoztató – Báza-Bau Kft.");
   return (
     <div className="min-h-screen bg-[#F8FDFF]">
       {/* Header */}
@@ -15,7 +18,7 @@ const PrivacyPolicy = () => {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight" style={{ fontFamily: "'Outfit', sans-serif" }}>
             Adatvédelmi Tájékoztató
           </h1>
-          <p className="text-cyan-200 mt-4 text-sm md:text-base">Hatályos: 2026. 04. 15. – től visszavonásig, vagy módosításig</p>
+          <p className="text-cyan-200 mt-4 text-sm md:text-base">Hatályos: 2026. december 7-től visszavonásig vagy módosításig</p>
         </div>
       </div>
 
@@ -33,7 +36,7 @@ const PrivacyPolicy = () => {
               <li><a href="#s4">Az adatkezelés alapvető elvei</a></li>
               <li><a href="#s5">Kezelt adatok</a></li>
               <li><a href="#s6">Az adatok biztonsága</a></li>
-              <li><a href="#s7">Az adatok továbbítása, átadása</a></li>
+              <li><a href="#s7">Adatfeldolgozók, adattovábbítás</a></li>
               <li><a href="#s8">Érintettek jogai</a></li>
             </ol>
           </div>
@@ -112,31 +115,65 @@ const PrivacyPolicy = () => {
 
           {/* 5 */}
           <h2 id="s5">5. Kezelt adatok</h2>
-          <h3>5.1 Szolgáltatás megrendelése és időpontfoglalás (kérdőív kitöltéssel)</h3>
+          <h3>5.1 Ajánlatkérés a weboldal igényfelmérő űrlapján</h3>
           <p>
-            <strong>Érintettek:</strong> Azok a természetes/jogi személyek, akik a szolgáltatást megrendelik és időpontot foglalnak.<br />
-            <strong>Adatkezelés célja:</strong> Kapcsolattartás, a megrendelés teljesítése.
+            <strong>Érintettek:</strong> akik a weboldalon ajánlatot kérnek.<br />
+            <strong>Az adatkezelés célja:</strong> az ajánlatkérés fogadása, a visszahívás, a helyszíni felmérés egyeztetése és
+            az árajánlat elkészítése.<br />
+            <strong>Jogalap:</strong> az Ön hozzájárulása, amelyet az űrlap elküldése előtt a jelölőnégyzettel ad meg
+            (GDPR 6. cikk (1) a) pont). A hozzájárulás megadásának időpontját az ajánlatkéréssel együtt rögzítjük.
           </p>
           <div className="policy-table-wrapper">
             <table>
               <thead>
                 <tr>
-                  <th>Adatfajta</th>
-                  <th>Jogalap</th>
-                  <th>Őrzési idő</th>
+                  <th>Adat</th>
+                  <th>Kötelező?</th>
+                  <th>Mire használjuk</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Név</td><td rowSpan="5">GDPR 6. cikk a) pont (hozzájárulás)</td><td rowSpan="5">Hozzájárulás visszavonásáig</td></tr>
-                <tr><td>E-mail cím</td></tr>
-                <tr><td>Telefonszám</td></tr>
-                <tr><td>Lakcím</td></tr>
-                <tr><td>Időpont</td></tr>
+                <tr><td>Név</td><td>Igen</td><td>Megszólítás, azonosítás</td></tr>
+                <tr><td>Telefonszám</td><td>Igen</td><td>Visszahívás, egyeztetés</td></tr>
+                <tr><td>E-mail cím</td><td>Nem</td><td>Az árajánlat elküldése, ha megadja</td></tr>
+                <tr><td>Település</td><td>Igen</td><td>A helyszíni felmérés megszervezése</td></tr>
+                <tr><td>Irányítószám, cím</td><td>Nem</td><td>A helyszíni felmérés megszervezése</td></tr>
+                <tr><td>A munka adatai (szolgáltatás, ingatlan típusa, méret, tervezett kezdés, leírás)</td><td>Igen</td><td>Az árajánlat előkészítése</td></tr>
               </tbody>
             </table>
           </div>
           <p>
-            A fenti adatok megadása nem kötelező, ezek hiányában azonban nem tudunk kapcsolatot tartani Önnel és nem tudjuk a megrendelését teljesíteni. A hozzájárulását bármikor indokolás nélkül visszavonhatja.
+            <strong>Őrzési idő:</strong> ha nem jön létre szerződés, az adatokat az ajánlatkéréstől számított legfeljebb
+            1 évig őrizzük, vagy addig, amíg vissza nem vonja a hozzájárulását (amelyik korábbi). Ha szerződést kötünk, az
+            adatokat a szerződés teljesítéséhez (GDPR 6. cikk (1) b) pont), a garanciális és szavatossági igények
+            intézéséhez, valamint a számviteli kötelezettségünkhöz (2000. évi C. törvény 169. §, 8 év) szükséges ideig őrizzük.
+          </p>
+          <p>
+            Az adatok megadása önkéntes, a kötelezőként jelölt adatok nélkül azonban az űrlap nem küldhető el. A
+            hozzájárulását bármikor, indokolás nélkül visszavonhatja a {COMPANY.email} címre írt e-mailben; ez nem érinti a
+            visszavonás előtti adatkezelés jogszerűségét. Az adatokat automatizált döntéshozatalra vagy profilalkotásra nem
+            használjuk.
+          </p>
+
+          <h3>5.2 Telefonos és e-mailes megkeresés</h3>
+          <p>
+            Ha telefonon vagy e-mailben keres minket, a megadott nevet, elérhetőséget és az üzenet tartalmát az ajánlatkéréssel
+            azonos célra, jogalappal és ideig kezeljük.
+          </p>
+
+          <h3>5.3 A weboldal látogatása (technikai naplók)</h3>
+          <p>
+            A weboldalt kiszolgáló tárhelyszolgáltató (Vercel Inc.) rendszere a biztonságos működés és a hibakeresés érdekében
+            automatikusan naplózza a látogatás technikai adatait: IP-cím, időpont, megnyitott oldal, böngésző típusa.
+            Jogalap: az Adatkezelő jogos érdeke a weboldal biztonságos üzemeltetéséhez (GDPR 6. cikk (1) f) pont). Ezeket az
+            adatokat nem kapcsoljuk össze más adatokkal, és a tárhelyszolgáltató naplózási szabályai szerint rövid idő után
+            törlődnek.
+          </p>
+
+          <h3>5.4 Sütik és hirdetésmérés</h3>
+          <p>
+            Hirdetésmérő sütit (Meta Pixel) csak az Ön hozzájárulásával használunk. A részleteket a{" "}
+            <Link to="/cookie-szabalyzat">Cookie szabályzat</Link> tartalmazza.
           </p>
 
           {/* 6 */}
@@ -152,9 +189,43 @@ const PrivacyPolicy = () => {
           </ul>
 
           {/* 7 */}
-          <h2 id="s7">7. Az adatok továbbítása, átadása</h2>
+          <h2 id="s7">7. Adatfeldolgozók, adattovábbítás</h2>
           <p>
-            A személyes adatokat kizárólag a partnereinknek, adatfeldolgozóinknak továbbítjuk, valamint a hatóságoknak megkeresés esetén. Partnereinkkel minden esetben az adatkezelés részleteire kiterjedő írásbeli megállapodást kötöttünk.
+            Az adatokat nem adjuk el, és hirdetési célra nem adjuk át senkinek. A weboldal és az ajánlatkérések kezeléséhez az
+            alábbi szolgáltatókat (adatfeldolgozókat) vesszük igénybe:
+          </p>
+          <div className="policy-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Szolgáltató</th>
+                  <th>Feladata</th>
+                  <th>Hol kezeli az adatokat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>EmailJS Pte. Ltd.</td>
+                  <td>Az űrlapon megadott adatok továbbítása e-mailben a postafiókunkba</td>
+                  <td>Szingapúr; az EmailJS adatfeldolgozási feltételei (DPA) alapján</td>
+                </tr>
+                <tr>
+                  <td>Google Ireland Limited (Gmail)</td>
+                  <td>A beérkező ajánlatkérések tárolása e-mail fiókunkban</td>
+                  <td>EU, illetve az EU–USA adatvédelmi keretrendszer alapján az USA</td>
+                </tr>
+                <tr>
+                  <td>Vercel Inc.</td>
+                  <td>A weboldal tárhelye és kiszolgálása</td>
+                  <td>USA, az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) alapján</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Ha hozzájárul a hirdetésmérő sütikhez, a Meta Platforms Ireland Ltd. a Cookie szabályzatban leírt adatokat kapja
+            meg; erre az adatkezelésre a Meta saját adatvédelmi szabályzata is vonatkozik. Ezen kívül személyes adatot csak
+            jogszabály alapján, hatósági vagy bírósági megkeresésre adunk ki.
           </p>
 
           {/* 8 */}
@@ -208,9 +279,10 @@ const PrivacyPolicy = () => {
           <div className="policy-footer-note">
             <h3>Elérhetőségek a joggyakorlás érdekében</h3>
             <ul>
-              <li><strong>E-mailben:</strong> baza.bau.kft@gmail.com</li>
-              <li><strong>Telefonon:</strong> +36 70 260 2689</li>
+              <li><strong>E-mailben:</strong> <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+              <li><strong>Telefonon:</strong> <a href={COMPANY.phoneHref}>{COMPANY.phone}</a></li>
             </ul>
+            <p className="mt-3">A kérelmére indokolatlan késedelem nélkül, legfeljebb egy hónapon belül válaszolunk (GDPR 12. cikk (3) bekezdés).</p>
             <p className="text-sm text-gray-500 mt-3">Telefonon személyes adatokkal kapcsolatos információkat nem áll módunkban kiadni, mivel nem tudjuk azonosítani a hívó felet.</p>
           </div>
         </div>

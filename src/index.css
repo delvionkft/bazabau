@@ -1,4 +1,4 @@
-/* Fonts (Outfit, Manrope) are loaded with <link> tags in public/index.html. */
+/* Fonts (Outfit, Manrope) are self-hosted via @fontsource, imported in src/index.js. */
 
 @tailwind base;
 @tailwind components;
@@ -176,6 +176,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-green-outline:hover {
   @apply bg-cyan-600 text-white;
+}
+
+/* Smaller variant for the header and the form footer. */
+.btn-compact {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
 }
 
 /* Card styles */
@@ -751,4 +757,27 @@ h1, h2, h3, h4, h5, h6 {
 
 .policy-footer-note p {
   @apply text-gray-600;
+}
+
+/* FAQ (native <details>): hide the default disclosure triangle everywhere, incl. Safari */
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item > summary:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Respect the OS "reduce motion" setting for anchor/scroll jumps too (Framer Motion is handled by MotionConfig). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* One consistent, clearly visible keyboard focus ring (mouse clicks don't trigger it). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+  }
 }

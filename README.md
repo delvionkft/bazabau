@@ -24,9 +24,10 @@ Node 22 kell hozzá (a Vercel is ezt használja, lásd `package.json` → `engin
    Az elsődleges cím a **`www.bazabaukft.hu`** (a www nélküli erre irányít át); a canonical, az OG-kép,
    a sitemap és a robots.txt is erre mutat. Ha ezt valaha megfordítjátok, ezeket is át kell írni.
 4. Project → Settings → Environments → Production → Branch Tracking: **`main`**.
-4. **EmailJS** (emailjs.com → Account → Security): ha be van kapcsolva a domain-korlátozás, vedd fel az új
+5. **EmailJS** (emailjs.com → Account → Security): ha be van kapcsolva a domain-korlátozás, vedd fel az új
    domaint (és a `*.vercel.app` címet a teszteléshez), különben az űrlap nem tud küldeni.
-   Ugyanitt érdemes bekapcsolni a rate limitet a spam ellen.
+   Ugyanitt érdemes bekapcsolni a rate limitet a spam ellen. Az EmailJS kulcs nyilvános (a böngészőben látszik),
+   ezért a domain-korlátozás és a rate limit a tényleges spamvédelem.
 
 Minden `main`-re pusholt commit automatikusan élesedik, a többi branch preview URL-t kap.
 
@@ -50,9 +51,14 @@ A cégadatok (telefon, e-mail, székhely, adószám, cégjegyzékszám) a `src/c
 
 ## Ajánlatkérő űrlap
 
-6 lépéses igényfelmérés → `emailjs.send(...)` → e-mail a Báza-Bau postafiókjába.
-Ha az EmailJS hibát ad, a látogató hibaüzenetet kap a telefonszámmal (a korábbi verzió ezt elnyelte).
-Sikeres küldésnél, ha a látogató elfogadta a sütiket, Meta `Lead` esemény is megy a hirdetések méréséhez.
+6 lépéses igényfelmérés → `emailjs.send(...)` → e-mail a Báza-Bau postafiókjába → átirányítás a
+**`/koszonjuk`** köszönőoldalra (keresztnévvel, a megadott telefonszámmal és a következő lépésekkel; `noindex`).
+
+- Az egyválasztós lépések (terület, ingatlan, időzítés) választás után maguktól továbblépnek.
+- Ha valami hiányzik, a „Következő” gomb megmondja, mi (nem csak szürke).
+- Ha az EmailJS hibát ad, az űrlap alatt hibaüzenet jelenik meg kattintható telefonszámmal, és az adatok megmaradnak.
+- Sikeres küldésnél, ha a látogató elfogadta a sütiket, Meta `Lead` esemény is megy a hirdetések méréséhez.
+  A `/koszonjuk` oldal URL-alapú konverzióként is beállítható a Meta Events Managerben.
 
 Az EmailJS ingyenes csomagja havi 200 e-mailt enged. Ha a kampányok ennél több leadet hoznak, csomagot kell váltani.
 
@@ -65,16 +71,25 @@ yarn build:artifact   # → ./build-artifact
 Relatív útvonalakkal, memóriában futó routerrel, Meta Pixel nélkül készül, és az űrlap demó módban van:
 nem küld el semmit, ezt ki is írja.
 
+## Képek
+
+A `public/img` alatt minden kép WebP, megjelenítési méretre vágva. A hero két méretben van (`hero-800.webp` mobilra,
+`hero-1400.webp` asztalira). Új kép felvételénél érdemes ugyanígy WebP-be tenni (kb. 900 px szélesen, 70–75-ös
+minőséggel). A `logo.png` és az `og-image.jpg` szándékosan maradt PNG/JPG: ezeket a Google és a közösségi oldalak olvassák.
+
 ## Mappaszerkezet
 
 ```
 public/            index.html (SEO, OG, JSON-LD), robots.txt, sitemap.xml, og-image.jpg, img/ (minden kép)
-src/App.js         a teljes landing oldal
+src/App.js         a teljes landing oldal (+ útvonalak)
+src/ThankYouPage.js   köszönőoldal az ajánlatkérés után (/koszonjuk)
 src/config.js      cégadatok, EmailJS, Meta Pixel, demó mód
 src/CookieConsent.js  süti-banner + Meta Pixel betöltése csak hozzájárulás után
-src/PrivacyPolicy.js, src/CookiePolicy.js   jogi oldalak
+src/PrivacyPolicy.js, src/CookiePolicy.js   jogi oldalak (új mérőkód bevezetése előtt ezeket frissíteni kell!)
+src/usePageMeta.js oldalcím és noindex útvonalanként
 scripts/build-artifact.js  előnézeti build
 vercel.json        Vercel konfiguráció
 ```
 
-Az Emergent-féle FastAPI + MongoDB backend és a tesztfájlok törölve lettek, a git történetben megmaradtak.
+Az Emergent-féle FastAPI + MongoDB backend, a tesztfájlok és a nem használt shadcn/ui komponensek
+(és 40+ hozzájuk tartozó csomag) törölve lettek, a git történetben megmaradtak.

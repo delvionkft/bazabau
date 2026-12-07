@@ -13,9 +13,16 @@
 .hero-bg-image-eco {
   position: absolute;
   inset: 0;
+  background-image: var(--hero-sm);
   background-size: cover;
   background-position: center;
   opacity: 0.15;
+}
+
+@media (min-width: 768px) {
+  .hero-bg-image-eco {
+    background-image: var(--hero-lg);
+  }
 }
 
 .hero-overlay-eco {

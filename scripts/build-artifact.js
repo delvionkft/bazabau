@@ -5,6 +5,7 @@
 //   - quote form in demo mode: it never sends anything
 //   - no Meta Pixel and no cookie banner
 const { spawnSync } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
@@ -24,4 +25,15 @@ const result = spawnSync(craco, ["build"], {
   },
 });
 
-process.exit(result.status === null ? 1 : result.status);
+if (result.status !== 0) process.exit(result.status === null ? 1 : result.status);
+
+// Short description used by claude.ai to find the preview artifact (not needed on the real site).
+const indexFile = path.join(root, "build-artifact", "index.html");
+const description =
+  "Előnézet a Báza-Bau Kft. építőipari cég weboldaláról: generálkivitelezés, házépítés és felújítás. " +
+  "Szolgáltatások, referenciafotók, gyakori kérdések és hatlépéses ajánlatkérő űrlap köszönőoldallal; " +
+  "az előnézetben az űrlap nem küld adatot. Világos, türkizkék landing oldal.";
+const html = fs.readFileSync(indexFile, "utf8");
+if (!html.includes('name="claude:search"')) {
+  fs.writeFileSync(indexFile, html.replace("</title>", `</title><meta name="claude:search" content="${description}">`));
+}
