@@ -528,10 +528,31 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Footer brand watermark */
-.footer-brand-green {
+/* Big "BÁZA-BAU" at the bottom of the footer. The word is ~4.9em wide in Outfit 700, so
+   (available width) / 5.1 makes it fill the line. The footer's bottom padding (pb-20) keeps it above the
+   floating call / scroll-to-top buttons; from 640px the side margin keeps it clear of the calculator button. */
+.footer-wordmark {
   font-family: 'Outfit', sans-serif;
-  @apply text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter;
-  color: rgba(8, 145, 178, 0.05);
+  font-weight: 700;
+  font-size: calc((100vw - 2rem) / 5.1);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  margin-top: 2.5rem;
+  padding-top: 0.06em; /* room for the accent on Á */
+  background: linear-gradient(180deg, #ECFEFF 0%, #67E8F9 55%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .footer-wordmark {
+    font-size: min(15rem, calc((100vw - 12rem) / 5.1));
+  }
 }
 
 /* Badge */

@@ -1818,7 +1818,7 @@ const Footer = () => {
   return (
     <footer 
       id="kapcsolat" 
-      className="footer-eco py-16 md:py-20 relative overflow-hidden"
+      className="footer-eco pt-16 md:pt-20 pb-20 relative overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -1911,10 +1911,9 @@ const Footer = () => {
       </div>
     </div>
     
-    {/* Watermark */}
-    <div className="absolute bottom-0 left-0 right-0 overflow-hidden pointer-events-none">
-      <div className="footer-brand-green text-center">BÁZA-BAU</div>
-    </div>
+    {/* Brand wordmark: in the flow below the legal row (not behind text), sized to the width.
+        Decorative: the name is already in the logo's alt text and the copyright line. */}
+    <div aria-hidden="true" className="footer-wordmark" data-testid="footer-wordmark">BÁZA-BAU</div>
   </footer>
   );
 };
